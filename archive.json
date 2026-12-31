@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-17T00:05:14.521059+00:00",
+  "timestamp": "2026-12-31T00:04:29.591365+00:00",
   "repo": "skyfire-xyz/draft-skyfire-oauth-kyapay-token",
   "labels": [
     {
@@ -120,6 +120,22 @@
       "createdAt": "2026-11-06T00:13:16Z",
       "updatedAt": "2026-11-09T05:13:04Z",
       "closedAt": "2026-11-09T05:13:04Z",
+      "comments": []
+    },
+    {
+      "number": 74,
+      "id": "I_kwDOQZxkd88AAAABuPlyEQ",
+      "title": "Update signing algorithm from ES256",
+      "url": "https://github.com/skyfire-xyz/draft-skyfire-oauth-kyapay-token/issues/74",
+      "state": "OPEN",
+      "author": "selfissued",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "[NSA | Immediate Actions to Push Toward Post-Quantum](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) specifies using P-384 rather than P-256 for ECDSA.  Therefore, a switch from ES256 to ES348 seems to be in order in the short term.\n\nOf course, we should also be planning as an industry and across the IETF for what post-quantum safe algorithms to use in what contexts.  The NIST document specifies the use of ML-DSA-87.",
+      "createdAt": "2026-12-30T23:43:33Z",
+      "updatedAt": "2026-12-30T23:43:33Z",
+      "closedAt": null,
       "comments": []
     }
   ],
