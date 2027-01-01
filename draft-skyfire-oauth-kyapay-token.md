@@ -76,6 +76,7 @@ normative:
 
 informative:
   RFC2046:
+  RFC7942:
   RFC6838:
   RFC8446:
   RFC9110:
@@ -146,14 +147,14 @@ The KYAPay token addresses these challenges by providing a standard envelope to
 carry verified identity and payment information. By utilizing "kya" (Agent
 Identity) and "pay" (Payment) tokens, agents can identify their human principals
 to services, sites, bot managers, customer identity and access management (CIAM)
-systems, and fraud detectors. This enables agents to bypass common blocking
-mechanisms and access services that were previously restricted to manual human
-interaction.
+systems, and fraud detectors. This lets recipients distinguish requests from
+these agents from unattributed automation, rather than blocking them as they
+would other automated traffic.
 
 KYAPay does not aim to define agentic identity in its entirety. Rather, it specifies
 a standard and extensible JSON Web Token (JWT) {{RFC7519}} that can be used to securely share human
 principal and agent identity information with websites and APIs. KYAPay tokens
-provide a strong signal of human presence behind agentic requests that are
+provide an issuer-attested signal of human presence behind agentic requests that are
 otherwise indistinguishable from programmatic and potentially malicious bot requests.
 
 Note that, in the future,
@@ -177,9 +178,9 @@ legitimate agentic traffic and potentially malicious activity.
 KYAPay tokens are designed to address this challenge by enabling agents to convey
 verified identity and payment credentials.
 These tokens can provide web security systems and merchants with
-a strong signal that the requests are authorized by a human,
-allowing them to safely permit legitimate programmatic transactions
-while aggressively blocking undesired traffic.
+an issuer-attested signal that the requests are authorized by a human,
+allowing them to permit programmatic transactions authorized by a human
+while continuing to block other automated traffic.
 
 Enabling agents to create accounts and/or log in to accounts
 on behalf of their human principals is a related design goal.
@@ -191,7 +192,7 @@ or an email address where it requested one.
 The authorization server then performs a token exchange,
 swapping the KYA token for a standard OAuth Access Token,
 which the agent subsequently uses to interact with the target service.
-Crucially, this architecture allows the service to know
+This architecture allows the service to know
 that the agent is acting on behalf of the user,
 making it possible to differentiate between
 direct, human-present sessions and human-initiated, agentic sessions
@@ -199,37 +200,26 @@ for authorization, auditing, and security purposes.
 
 Enabling agents to have ubiquity of access across the Internet just like their
 human principals is a related design goal.
-Automation typically scales as it achieves higher reliability and lower
-cost-to-entry. Unlike the structured logic required by cron jobs or
-low-code / no-code platforms, agentic automation leverages LLMs to execute
-tasks via natural language, effectively removing the software-skill barrier.
-As model reasoning improves and infrastructure scales, these agents become
-increasingly dependable and affordable for the human principal.
-To maximize utility, agents require ubiquitous Internet access, a feat made
-possible by KYAPay Token Issuers. By providing a client-side verification
-framework analogous to the server-side role of Certificate Authorities (CAs),
-KYAPay builds a standardized network of acceptance across the web security
-ecosystem. This allows for the seamless attestation of both the agent’s and
-the human principal’s identity, ensuring secure, cross-domain task execution
-without the friction of fragmented authentication silos.
+KYAPay Token Issuers support this goal in a role that is analogous, on the
+client side, to that of Certificate Authorities (CAs) on the server side: an
+issuer attests to the identities of the human principal and the agent, so that
+a Target can recognize them without having registered them in advance.
 
 Enabling the ecosystem of web security vendors to engage in finer-grained and
 deliberate bad-actor mitigation is a related design goal.
-KYA tokens provide a layered, verified, and extensible identity stack
-specifically engineered for autonomous agents. This framework
+KYA tokens carry separate, verified identities for the human principal,
+the agent platform, and the agent. This
 allows the web security ecosystem to distinguish among individual agent
 instances, the platforms they run on, and the human principals behind them.
-By establishing this level of granular visibility, security systems can
-transition from broad defensive measures to specific mitigation; rather than
-being forced to block an entire platform, administrators can now isolate
-and neutralize a single malicious human user or a malfunctioning software
-instance without disrupting legitimate traffic.
+Security systems can therefore apply mitigation at the narrowest effective
+scope; rather than blocking an entire platform, administrators can isolate
+a single malicious human user or a malfunctioning software
+instance without disrupting other traffic.
 
 Note that the protocols using these tokens to achieve these goals
 are not defined by this specification.
 The interoperable use of them for these purposes will require further specification.
 
-Early production deployments of KYAPay tokens are described at https://kyapay.org.
 
 # Conventions and Definitions
 
@@ -340,7 +330,7 @@ Target Identity:
 
 {:vspace}
 KYA Token Issuer:
-: A trusted neutral entity that conducts Know Your Customer (KYC) and Know Your
+: A trusted entity that conducts Know Your Customer (KYC) and Know Your
   Business (KYB) (for organizations) verifications. It is responsible for issuing
   cryptographically signed Know Your Agent (KYA) tokens that attest to the identity of the
   Principal, Agent, and Agent Platform, for both Initiators and Targets.
@@ -1650,11 +1640,20 @@ The following specifications are related to and designed to be used with this sp
 * {{I-D.skyfire-oauth-id-verification}} defines the "ivm" (Identity Verification Methods) claim and values for declaring how the person's identity was verified.
 * {{I-D.skyfire-oauth-aml-methods}} defines the "aml" (Anti-Money Laundering Methods) claim and values for declaring what AML/CFT methods were employed.
 
+# Implementation Status
+{: numbered="false"}
+
+[[ to be removed by the RFC Editor before publication as an RFC ]]
+
+This section records known implementations, as described in {{RFC7942}}.
+Early production deployments of KYAPay tokens are described at https://kyapay.org.
+
 # Acknowledgments
 {: numbered="false"}
 
 We would like to thank
 Bhasker Allam,
+Philippe Dellaert,
 Ludovic Dépinoy,
 Jean Diaconu,
 Carlos Martínez
@@ -1666,6 +1665,10 @@ for their contributions to the specification.
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-05
+
+* Replaced pitch language with engineering language.
 
 -04
 
