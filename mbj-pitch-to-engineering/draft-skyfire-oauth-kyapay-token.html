@@ -13,7 +13,7 @@ JSON Web Token (JWT) format. Authorization servers and resource servers from
 different vendors can leverage this token format to consume identity and payment
 tokens in an interoperable manner. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="agent" name="keyword">
 <meta content="identity" name="keyword">
 <meta content="agentic" name="keyword">
@@ -21,19 +21,19 @@ tokens in an interoperable manner.
 <meta content="commerce" name="keyword">
 <meta content="draft-skyfire-oauth-kyapay-token-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-skyfire-oauth-kyapay-token.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1034,7 +1034,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1049,11 +1049,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">KYAPay Token</td>
-<td class="right">November 2026</td>
+<td class="right">January 2027</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Agarwal &amp; Jones</td>
-<td class="center">Expires 6 May 2027</td>
+<td class="center">Expires 5 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1066,12 +1066,12 @@ svg {
 <dd class="internet-draft">draft-skyfire-oauth-kyapay-token-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-02" class="published">2 November 2026</time>
+<time datetime="2027-01-01" class="published">1 January 2027</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-06">6 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-05">5 July 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1123,7 +1123,7 @@ tokens in an interoperable manner.<a href="#section-abstract-1" class="pilcrow">
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 5 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1132,7 +1132,7 @@ tokens in an interoperable manner.<a href="#section-abstract-1" class="pilcrow">
 <a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
         </h2>
 <p id="section-boilerplate.2-1">
-            Copyright (c) 2026 IETF Trust and the persons identified as the
+            Copyright (c) 2027 IETF Trust and the persons identified as the
             document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.2-2">
             This document is subject to BCP 78 and the IETF Trust's Legal
@@ -1252,131 +1252,137 @@ tokens in an interoperable manner.<a href="#section-abstract-1" class="pilcrow">
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
-                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-general-jwt-practices" class="internal xref">General JWT Practices</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
-                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-confidentiality-of-token-co" class="internal xref">Confidentiality of Token Contents</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-settlement-credential-handl" class="internal xref">Settlement Credential Handling</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
-                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-token-lifetime" class="internal xref">Token Lifetime</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5">
-                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-bearer-semantics-and-proof-" class="internal xref">Bearer Semantics and Proof of Possession</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6">
-                <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-identity-binding" class="internal xref">Identity Binding</a></p>
-</li>
-            </ul>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-issuer-records" class="internal xref">Issuer Records</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-privacy-considerations" class="internal xref">Privacy Considerations</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
-                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-json-web-token-claims-regis" class="internal xref">JSON Web Token Claims Registration</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.1">
-                    <p id="section-toc.1-1.7.2.1.2.1.1"><a href="#section-7.1.1" class="auto internal xref">7.1.1</a>.  <a href="#name-tdm-claim" class="internal xref">"tdm" Claim</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
+                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-general-jwt-practices" class="internal xref">General JWT Practices</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.2">
-                    <p id="section-toc.1-1.7.2.1.2.2.1"><a href="#section-7.1.2" class="auto internal xref">7.1.2</a>.  <a href="#name-tsi-claim" class="internal xref">"tsi" Claim</a></p>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-confidentiality-of-token-co" class="internal xref">Confidentiality of Token Contents</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.3">
-                    <p id="section-toc.1-1.7.2.1.2.3.1"><a href="#section-7.1.3" class="auto internal xref">7.1.3</a>.  <a href="#name-ori-claim" class="internal xref">"ori" Claim</a></p>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
+                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-settlement-credential-handl" class="internal xref">Settlement Credential Handling</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.4">
-                    <p id="section-toc.1-1.7.2.1.2.4.1"><a href="#section-7.1.4" class="auto internal xref">7.1.4</a>.  <a href="#name-env-claim" class="internal xref">"env" Claim</a></p>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.4">
+                <p id="section-toc.1-1.6.2.4.1"><a href="#section-6.4" class="auto internal xref">6.4</a>.  <a href="#name-token-lifetime" class="internal xref">Token Lifetime</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.5">
-                    <p id="section-toc.1-1.7.2.1.2.5.1"><a href="#section-7.1.5" class="auto internal xref">7.1.5</a>.  <a href="#name-itg-claim" class="internal xref">"itg" Claim</a></p>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.5">
+                <p id="section-toc.1-1.6.2.5.1"><a href="#section-6.5" class="auto internal xref">6.5</a>.  <a href="#name-bearer-semantics-and-proof-" class="internal xref">Bearer Semantics and Proof of Possession</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.6">
-                    <p id="section-toc.1-1.7.2.1.2.6.1"><a href="#section-7.1.6" class="auto internal xref">7.1.6</a>.  <a href="#name-hid-claim" class="internal xref">"hid" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.7">
-                    <p id="section-toc.1-1.7.2.1.2.7.1"><a href="#section-7.1.7" class="auto internal xref">7.1.7</a>.  <a href="#name-apd-claim" class="internal xref">"apd" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.8">
-                    <p id="section-toc.1-1.7.2.1.2.8.1"><a href="#section-7.1.8" class="auto internal xref">7.1.8</a>.  <a href="#name-aid-claim" class="internal xref">"aid" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.9">
-                    <p id="section-toc.1-1.7.2.1.2.9.1"><a href="#section-7.1.9" class="auto internal xref">7.1.9</a>.  <a href="#name-tpr-claim" class="internal xref">"tpr" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.10">
-                    <p id="section-toc.1-1.7.2.1.2.10.1"><a href="#section-7.1.10" class="auto internal xref">7.1.10</a>. <a href="#name-tps-claim" class="internal xref">"tps" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.11">
-                    <p id="section-toc.1-1.7.2.1.2.11.1"><a href="#section-7.1.11" class="auto internal xref">7.1.11</a>. <a href="#name-amt-claim" class="internal xref">"amt" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.12">
-                    <p id="section-toc.1-1.7.2.1.2.12.1"><a href="#section-7.1.12" class="auto internal xref">7.1.12</a>. <a href="#name-cur-claim" class="internal xref">"cur" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.13">
-                    <p id="section-toc.1-1.7.2.1.2.13.1"><a href="#section-7.1.13" class="auto internal xref">7.1.13</a>. <a href="#name-val-claim" class="internal xref">"val" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.14">
-                    <p id="section-toc.1-1.7.2.1.2.14.1"><a href="#section-7.1.14" class="auto internal xref">7.1.14</a>. <a href="#name-mnr-claim" class="internal xref">"mnr" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.15">
-                    <p id="section-toc.1-1.7.2.1.2.15.1"><a href="#section-7.1.15" class="auto internal xref">7.1.15</a>. <a href="#name-stp-claim" class="internal xref">"stp" Claim</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1.2.16">
-                    <p id="section-toc.1-1.7.2.1.2.16.1"><a href="#section-7.1.16" class="auto internal xref">7.1.16</a>. <a href="#name-sti-claim" class="internal xref">"sti" Claim</a></p>
-</li>
-                </ul>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2">
-                <p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2" class="auto internal xref">7.2</a>.  <a href="#name-media-types-registration" class="internal xref">Media Types Registration</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2.2.1">
-                    <p id="section-toc.1-1.7.2.2.2.1.1"><a href="#section-7.2.1" class="auto internal xref">7.2.1</a>.  <a href="#name-application-kyajwt" class="internal xref">application/kya+jwt</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2.2.2">
-                    <p id="section-toc.1-1.7.2.2.2.2.1"><a href="#section-7.2.2" class="auto internal xref">7.2.2</a>.  <a href="#name-application-payjwt" class="internal xref">application/pay+jwt</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2.2.3">
-                    <p id="section-toc.1-1.7.2.2.2.3.1"><a href="#section-7.2.3" class="auto internal xref">7.2.3</a>.  <a href="#name-application-kya-payjwt" class="internal xref">application/kya-pay+jwt</a></p>
-</li>
-                </ul>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.3">
-                <p id="section-toc.1-1.7.2.3.1"><a href="#section-7.3" class="auto internal xref">7.3</a>.  <a href="#name-well-known-uri-registration" class="internal xref">Well-Known URI Registration</a></p>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.6">
+                <p id="section-toc.1-1.6.2.6.1"><a href="#section-6.6" class="auto internal xref">6.6</a>.  <a href="#name-identity-binding" class="internal xref">Identity Binding</a></p>
 </li>
             </ul>
 </li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-privacy-considerations" class="internal xref">Privacy Considerations</a></p>
+</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-references" class="internal xref">References</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
-                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-json-web-token-claims-regis" class="internal xref">JSON Web Token Claims Registration</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.1">
+                    <p id="section-toc.1-1.8.2.1.2.1.1"><a href="#section-8.1.1" class="auto internal xref">8.1.1</a>.  <a href="#name-tdm-claim" class="internal xref">"tdm" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.2">
+                    <p id="section-toc.1-1.8.2.1.2.2.1"><a href="#section-8.1.2" class="auto internal xref">8.1.2</a>.  <a href="#name-tsi-claim" class="internal xref">"tsi" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.3">
+                    <p id="section-toc.1-1.8.2.1.2.3.1"><a href="#section-8.1.3" class="auto internal xref">8.1.3</a>.  <a href="#name-ori-claim" class="internal xref">"ori" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.4">
+                    <p id="section-toc.1-1.8.2.1.2.4.1"><a href="#section-8.1.4" class="auto internal xref">8.1.4</a>.  <a href="#name-env-claim" class="internal xref">"env" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.5">
+                    <p id="section-toc.1-1.8.2.1.2.5.1"><a href="#section-8.1.5" class="auto internal xref">8.1.5</a>.  <a href="#name-itg-claim" class="internal xref">"itg" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.6">
+                    <p id="section-toc.1-1.8.2.1.2.6.1"><a href="#section-8.1.6" class="auto internal xref">8.1.6</a>.  <a href="#name-hid-claim" class="internal xref">"hid" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.7">
+                    <p id="section-toc.1-1.8.2.1.2.7.1"><a href="#section-8.1.7" class="auto internal xref">8.1.7</a>.  <a href="#name-apd-claim" class="internal xref">"apd" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.8">
+                    <p id="section-toc.1-1.8.2.1.2.8.1"><a href="#section-8.1.8" class="auto internal xref">8.1.8</a>.  <a href="#name-aid-claim" class="internal xref">"aid" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.9">
+                    <p id="section-toc.1-1.8.2.1.2.9.1"><a href="#section-8.1.9" class="auto internal xref">8.1.9</a>.  <a href="#name-tpr-claim" class="internal xref">"tpr" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.10">
+                    <p id="section-toc.1-1.8.2.1.2.10.1"><a href="#section-8.1.10" class="auto internal xref">8.1.10</a>. <a href="#name-tps-claim" class="internal xref">"tps" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.11">
+                    <p id="section-toc.1-1.8.2.1.2.11.1"><a href="#section-8.1.11" class="auto internal xref">8.1.11</a>. <a href="#name-amt-claim" class="internal xref">"amt" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.12">
+                    <p id="section-toc.1-1.8.2.1.2.12.1"><a href="#section-8.1.12" class="auto internal xref">8.1.12</a>. <a href="#name-cur-claim" class="internal xref">"cur" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.13">
+                    <p id="section-toc.1-1.8.2.1.2.13.1"><a href="#section-8.1.13" class="auto internal xref">8.1.13</a>. <a href="#name-val-claim" class="internal xref">"val" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.14">
+                    <p id="section-toc.1-1.8.2.1.2.14.1"><a href="#section-8.1.14" class="auto internal xref">8.1.14</a>. <a href="#name-mnr-claim" class="internal xref">"mnr" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.15">
+                    <p id="section-toc.1-1.8.2.1.2.15.1"><a href="#section-8.1.15" class="auto internal xref">8.1.15</a>. <a href="#name-stp-claim" class="internal xref">"stp" Claim</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.16">
+                    <p id="section-toc.1-1.8.2.1.2.16.1"><a href="#section-8.1.16" class="auto internal xref">8.1.16</a>. <a href="#name-sti-claim" class="internal xref">"sti" Claim</a></p>
+</li>
+                </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
-                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-media-types-registration" class="internal xref">Media Types Registration</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2.2.1">
+                    <p id="section-toc.1-1.8.2.2.2.1.1"><a href="#section-8.2.1" class="auto internal xref">8.2.1</a>.  <a href="#name-application-kyajwt" class="internal xref">application/kya+jwt</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2.2.2">
+                    <p id="section-toc.1-1.8.2.2.2.2.1"><a href="#section-8.2.2" class="auto internal xref">8.2.2</a>.  <a href="#name-application-payjwt" class="internal xref">application/pay+jwt</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2.2.3">
+                    <p id="section-toc.1-1.8.2.2.2.3.1"><a href="#section-8.2.3" class="auto internal xref">8.2.3</a>.  <a href="#name-application-kya-payjwt" class="internal xref">application/kya-pay+jwt</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-well-known-uri-registration" class="internal xref">Well-Known URI Registration</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-related-specifications" class="internal xref">Related Specifications</a></p>
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
+                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
+                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-related-specifications" class="internal xref">Related Specifications</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-document-history" class="internal xref">Document History</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-implementation-status" class="internal xref">Implementation Status</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-document-history" class="internal xref">Document History</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1396,13 +1402,13 @@ or execute actions currently face significant operational barriers.<a href="#sec
 carry verified identity and payment information. By utilizing "kya" (Agent
 Identity) and "pay" (Payment) tokens, agents can identify their human principals
 to services, sites, bot managers, customer identity and access management (CIAM)
-systems, and fraud detectors. This enables agents to bypass common blocking
-mechanisms and access services that were previously restricted to manual human
-interaction.<a href="#section-1-2" class="pilcrow">¶</a></p>
+systems, and fraud detectors. This lets recipients distinguish requests from
+these agents from unattributed automation, rather than blocking them as they
+would other automated traffic.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">KYAPay does not aim to define agentic identity in its entirety. Rather, it specifies
 a standard and extensible JSON Web Token (JWT) <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> that can be used to securely share human
 principal and agent identity information with websites and APIs. KYAPay tokens
-provide a strong signal of human presence behind agentic requests that are
+provide an issuer-attested signal of human presence behind agentic requests that are
 otherwise indistinguishable from programmatic and potentially malicious bot requests.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">Note that, in the future,
 the payment token functionality could be split into a separate specification,
@@ -1427,9 +1433,9 @@ legitimate agentic traffic and potentially malicious activity.
 KYAPay tokens are designed to address this challenge by enabling agents to convey
 verified identity and payment credentials.
 These tokens can provide web security systems and merchants with
-a strong signal that the requests are authorized by a human,
-allowing them to safely permit legitimate programmatic transactions
-while aggressively blocking undesired traffic.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+an issuer-attested signal that the requests are authorized by a human,
+allowing them to permit programmatic transactions authorized by a human
+while continuing to block other automated traffic.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
 <p id="section-1.1-2">Enabling agents to create accounts and/or log in to accounts
 on behalf of their human principals is a related design goal.
 To achieve this, systems can utilize a token exchange workflow <span>[<a href="#RFC8693" class="cite xref">RFC8693</a>]</span>.
@@ -1440,41 +1446,30 @@ or an email address where it requested one.
 The authorization server then performs a token exchange,
 swapping the KYA token for a standard OAuth Access Token,
 which the agent subsequently uses to interact with the target service.
-Crucially, this architecture allows the service to know
+This architecture allows the service to know
 that the agent is acting on behalf of the user,
 making it possible to differentiate between
 direct, human-present sessions and human-initiated, agentic sessions
 for authorization, auditing, and security purposes.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
 <p id="section-1.1-3">Enabling agents to have ubiquity of access across the Internet just like their
 human principals is a related design goal.
-Automation typically scales as it achieves higher reliability and lower
-cost-to-entry. Unlike the structured logic required by cron jobs or
-low-code / no-code platforms, agentic automation leverages LLMs to execute
-tasks via natural language, effectively removing the software-skill barrier.
-As model reasoning improves and infrastructure scales, these agents become
-increasingly dependable and affordable for the human principal.
-To maximize utility, agents require ubiquitous Internet access, a feat made
-possible by KYAPay Token Issuers. By providing a client-side verification
-framework analogous to the server-side role of Certificate Authorities (CAs),
-KYAPay builds a standardized network of acceptance across the web security
-ecosystem. This allows for the seamless attestation of both the agent’s and
-the human principal’s identity, ensuring secure, cross-domain task execution
-without the friction of fragmented authentication silos.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
+KYAPay Token Issuers support this goal in a role that is analogous, on the
+client side, to that of Certificate Authorities (CAs) on the server side: an
+issuer attests to the identities of the human principal and the agent, so that
+a Target can recognize them without having registered them in advance.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 <p id="section-1.1-4">Enabling the ecosystem of web security vendors to engage in finer-grained and
 deliberate bad-actor mitigation is a related design goal.
-KYA tokens provide a layered, verified, and extensible identity stack
-specifically engineered for autonomous agents. This framework
+KYA tokens carry separate, verified identities for the human principal,
+the agent platform, and the agent. This
 allows the web security ecosystem to distinguish among individual agent
 instances, the platforms they run on, and the human principals behind them.
-By establishing this level of granular visibility, security systems can
-transition from broad defensive measures to specific mitigation; rather than
-being forced to block an entire platform, administrators can now isolate
-and neutralize a single malicious human user or a malfunctioning software
-instance without disrupting legitimate traffic.<a href="#section-1.1-4" class="pilcrow">¶</a></p>
+Security systems can therefore apply mitigation at the narrowest effective
+scope; rather than blocking an entire platform, administrators can isolate
+a single malicious human user or a malfunctioning software
+instance without disrupting other traffic.<a href="#section-1.1-4" class="pilcrow">¶</a></p>
 <p id="section-1.1-5">Note that the protocols using these tokens to achieve these goals
 are not defined by this specification.
 The interoperable use of them for these purposes will require further specification.<a href="#section-1.1-5" class="pilcrow">¶</a></p>
-<p id="section-1.1-6">Early production deployments of KYAPay tokens are described at https://kyapay.org.<a href="#section-1.1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1626,7 +1621,7 @@ The target identity utilizes the <code>hid</code>, <code>apd</code>, and <code>a
 <span class="break"></span><dl class="dlNewline" id="section-2.1.3-1">
             <dt id="section-2.1.3-1.1">KYA Token Issuer:</dt>
             <dd style="margin-left: 1.5em" id="section-2.1.3-1.2">
-              <p id="section-2.1.3-1.2.1">A trusted neutral entity that conducts Know Your Customer (KYC) and Know Your
+              <p id="section-2.1.3-1.2.1">A trusted entity that conducts Know Your Customer (KYC) and Know Your
 Business (KYB) (for organizations) verifications. It is responsible for issuing
 cryptographically signed Know Your Agent (KYA) tokens that attest to the identity of the
 Principal, Agent, and Agent Platform, for both Initiators and Targets.<a href="#section-2.1.3-1.2.1" class="pilcrow">¶</a></p>
@@ -1684,19 +1679,18 @@ signature verification, as described in <a href="#key-discovery" class="auto int
 <code>sub</code>:</dt>
           <dd style="margin-left: 1.5em" id="section-3.1-2.4">
             <p id="section-3.1-2.4.1"><span class="bcp14">REQUIRED</span> - Subject Identifier. <span class="bcp14">MUST</span> be pairwise unique within a given
-issuer: unique, and different at each Target service (<code>tsi</code>). As for
+issuer: unique, and different at each Target. As for
 <code>hid.id</code>, the value <span class="bcp14">MUST NOT</span> be, or reveal, a directly identifying
-attribute, and values at different Target services <span class="bcp14">MUST NOT</span> be linkable
+attribute, and values at different Targets <span class="bcp14">MUST NOT</span> be linkable
 to one another without the issuer's cooperation.
 The subject identifies the combination of identities the issuer has verified
 for the initiator: the human principal, the agent platform and the agent.
 An issuer <span class="bcp14">MUST</span> use the same <code>sub</code> value at a given Target service while that
 combination remains unchanged, <span class="bcp14">MUST</span> use a different value at each other
-Target service, <span class="bcp14">MUST NOT</span> use that value for a different combination, and <span class="bcp14">MUST</span>
+Target, <span class="bcp14">MUST NOT</span> use that value for a different combination, and <span class="bcp14">MUST</span>
 assign a new <code>sub</code> when any of those identities changes. KYA and KYA-PAY
-tokens carry the human principal and the agent as the <code>hid</code> and <code>aid</code>
-claims, and carry the agent platform as the <code>apd</code> claim where it is
-identified. PAY tokens carry none of them. The subject identifies the same
+tokens carry the human principal, the agent platform and the agent as the
+<code>hid</code>, <code>apd</code> and <code>aid</code> claims. PAY tokens carry none of them. The subject identifies the same
 combination in either case, since an issuer does not issue a token without
 having verified the initiator. Tokens of different types issued by the same
 issuer for the same initiator at the same Target service therefore carry the
@@ -1870,7 +1864,7 @@ Because <code>iss</code> is an origin, this is the well-known URI construction d
 in <span><a href="https://rfc-editor.org/rfc/rfc8615#section-3" class="relref">Section 3</a> of [<a href="#RFC8615" class="cite xref">RFC8615</a>]</span> applied to that origin. For example, an <code>iss</code> value
 of <code>https://issuer.example.com</code> yields
 <code>https://issuer.example.com/.well-known/jwks.json</code>.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2-2">The <code>jwks.json</code> URI suffix is registered in <a href="#well-known-registration" class="auto internal xref">Section 7.3</a>.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">The <code>jwks.json</code> URI suffix is registered in <a href="#well-known-registration" class="auto internal xref">Section 8.3</a>.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 <p id="section-3.2-3">JWK Sets <span class="bcp14">SHOULD</span> be cached and refreshed according to standard JWK Set practice.
 Retrieval per request is neither required nor expected; because KYAPay tokens
 are self-contained, signature verification is intended to be performed locally.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
@@ -1917,7 +1911,7 @@ typical origin.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
 <dt id="section-3.4-2.3">
 <code>apd</code>:</dt>
           <dd style="margin-left: 1.5em" id="section-3.4-2.4">
-            <p id="section-3.4-2.4.1"><span class="bcp14">OPTIONAL</span> - Agent Platform identity claims.<a href="#section-3.4-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-3.4-2.4.1"><span class="bcp14">REQUIRED</span> - Agent Platform identity claims.<a href="#section-3.4-2.4.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-3.4-2.5">
@@ -1997,8 +1991,8 @@ identifier for the human principal, assigned by the issuer. It <span class="bcp1
 directly identifying attribute. An issuer <span class="bcp14">MUST</span> use the same value for
 the same principal acting through the same agent platform at the same
 Target service (<code>tsi</code>), whatever the agent, and <span class="bcp14">MUST</span> use a different
-value for each agent platform and for each Target service. Values for
-different agent platforms or Target services <span class="bcp14">MUST NOT</span> be linkable to one
+value for each agent platform and for each other Target. Values for
+different agent platforms or Targets <span class="bcp14">MUST NOT</span> be linkable to one
 another without the issuer's cooperation; an issuer can, for example,
 assign each value at random or derive it using a key known only to
 itself. The value is unique within a given issuer, so a recipient that compares <code>hid.id</code>
@@ -2068,19 +2062,62 @@ the strength of the claim's presence.<a href="#section-3.4.1-2.18.1" class="pilc
 This is the verifier's identifier for the identity verification performed.
 This could be used during auditing and dispute resolution.<a href="#section-3.4.1-2.20.1" class="pilcrow">¶</a></p>
 </dd>
+            <dd class="break"></dd>
+<dt id="section-3.4.1-2.21">
+<code>ivm</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.4.1-2.22">
+              <p id="section-3.4.1-2.22.1"><span class="bcp14">OPTIONAL</span> - Identity Verification Methods <span>[<a href="#I-D.skyfire-oauth-id-verification" class="cite xref">I-D.skyfire-oauth-id-verification</a>]</span>.
+A JSON array of the methods by which the human principal's identity was verified.
+An issuer <span class="bcp14">SHOULD</span> include this sub-claim when it knows the methods used.<a href="#section-3.4.1-2.22.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.4.1-2.23">
+<code>amr</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.4.1-2.24">
+              <p id="section-3.4.1-2.24.1"><span class="bcp14">OPTIONAL</span> - Authentication Methods References, as defined in Section 2 of <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>,
+with values from <span>[<a href="#RFC8176" class="cite xref">RFC8176</a>]</span> and <span>[<a href="#I-D.skyfire-oauth-amr-values" class="cite xref">I-D.skyfire-oauth-amr-values</a>]</span>.
+A JSON array of the methods by which the human principal authenticated.
+An issuer <span class="bcp14">SHOULD</span> include this sub-claim when it knows the methods used.<a href="#section-3.4.1-2.24.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.4.1-2.25">
+<code>auth_time</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.4.1-2.26">
+              <p id="section-3.4.1-2.26.1"><span class="bcp14">OPTIONAL</span> - Authentication time, as defined in Section 2 of <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>:
+the time when the human principal authenticated, as a NumericDate <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>.
+Where a token is issued for a specific action, <code>amr</code> and <code>auth_time</code> describe
+the authentication by which the human principal confirmed that action.
+<code>iat</code> gives the time the token was issued, which can be later.
+An issuer that issues a token on the basis of an earlier authentication
+carries that authentication's time, not the time of issuance.
+A recipient that requires a recent confirmation compares <code>auth_time</code>,
+not <code>iat</code>, with its limit.<a href="#section-3.4.1-2.26.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.4.1-2.27">
+<code>aml</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.4.1-2.28">
+              <p id="section-3.4.1-2.28.1"><span class="bcp14">OPTIONAL</span> - Anti-Money Laundering Methods <span>[<a href="#I-D.skyfire-oauth-aml-methods" class="cite xref">I-D.skyfire-oauth-aml-methods</a>]</span>.
+A JSON array of the anti-money laundering and counter-terrorist financing methods
+applied to the human principal.
+An issuer <span class="bcp14">SHOULD</span> include this sub-claim when it knows the methods used.<a href="#section-3.4.1-2.28.1" class="pilcrow">¶</a></p>
+</dd>
           <dd class="break"></dd>
 </dl>
-<p id="section-3.4.1-3">The sub-claims <code>email</code>, <code>given_name</code>, <code>middle_name</code>, <code>family_name</code>,
+<p id="section-3.4.1-3">The <code>ivm</code>, <code>amr</code>, and <code>aml</code> sub-claims use the syntax and values
+of the claims of the same names defined in the cited specifications.
+The absence of any of them does not indicate that a method was not used.<a href="#section-3.4.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.4.1-4">The sub-claims <code>email</code>, <code>given_name</code>, <code>middle_name</code>, <code>family_name</code>,
 <code>phone_number</code> and <code>organization_name</code> directly identify the human
 principal, and <code>verification_id</code> is the same at every Target. An issuer <span class="bcp14">MUST NOT</span> include any of them unless a Target requires it for the action at hand
 and the principal has authorized its disclosure to that Target, whether to
-the issuer or to the agent platform (<a href="#privacy-considerations" class="auto internal xref">Section 6</a>).<a href="#section-3.4.1-3" class="pilcrow">¶</a></p>
-<p id="section-3.4.1-4">Additional sub-claims <span class="bcp14">MAY</span> be defined and used, including further identifiers for
+the issuer or to the agent platform (<a href="#privacy-considerations" class="auto internal xref">Section 7</a>).<a href="#section-3.4.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.4.1-5">Additional sub-claims <span class="bcp14">MAY</span> be defined and used, including further identifiers for
 the human principal where a Target requires them to recognize an account. An
 issuer <span class="bcp14">MUST NOT</span> assert an identifier of the human principal unless it has
 verified that the principal controls it. This document does not prescribe how control is
 verified.
-The recipient <span class="bcp14">MUST</span> ignore any unrecognized sub-claims.<a href="#section-3.4.1-4" class="pilcrow">¶</a></p>
+The recipient <span class="bcp14">MUST</span> ignore any unrecognized sub-claims.<a href="#section-3.4.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="agent-platform-identity-apd-sub-claims">
@@ -2146,10 +2183,33 @@ the strength of the claim's presence.<a href="#section-3.4.2-2.14.1" class="pilc
 This is the verifier's identifier for the KYA verification performed.
 This could be used during auditing and dispute resolution.<a href="#section-3.4.2-2.16.1" class="pilcrow">¶</a></p>
 </dd>
+            <dd class="break"></dd>
+<dt id="section-3.4.2-2.17">
+<code>ivm</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.4.2-2.18">
+              <p id="section-3.4.2-2.18.1"><span class="bcp14">OPTIONAL</span> - Identity Verification Methods <span>[<a href="#I-D.skyfire-oauth-id-verification" class="cite xref">I-D.skyfire-oauth-id-verification</a>]</span>.
+A JSON array of the methods by which the agent platform's identity was verified.
+An issuer <span class="bcp14">SHOULD</span> include this sub-claim when it knows the methods used.<a href="#section-3.4.2-2.18.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.4.2-2.19">
+<code>aml</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.4.2-2.20">
+              <p id="section-3.4.2-2.20.1"><span class="bcp14">OPTIONAL</span> - Anti-Money Laundering Methods <span>[<a href="#I-D.skyfire-oauth-aml-methods" class="cite xref">I-D.skyfire-oauth-aml-methods</a>]</span>.
+A JSON array of the anti-money laundering and counter-terrorist financing methods
+applied to the agent platform.
+An issuer <span class="bcp14">SHOULD</span> include this sub-claim when it knows the methods used.<a href="#section-3.4.2-2.20.1" class="pilcrow">¶</a></p>
+</dd>
           <dd class="break"></dd>
 </dl>
-<p id="section-3.4.2-3">Additional sub-claims <span class="bcp14">MAY</span> be defined and used.
-The recipient <span class="bcp14">MUST</span> ignore any unrecognized sub-claims.<a href="#section-3.4.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.4.2-3">The <code>ivm</code> and <code>aml</code> sub-claims use the syntax and values
+of the claims of the same names defined in the cited specifications.
+The absence of either does not indicate that a method was not used.<a href="#section-3.4.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.4.2-4">In a KYAPay token, the <code>ivm</code>, <code>amr</code>, <code>aml</code>, and <code>auth_time</code> claims appear only as sub-claims of <code>hid</code> and <code>apd</code>, so that each describes the party whose claim contains it: in <code>hid</code>, how the human principal was vetted; in <code>apd</code>, how the agent platform was vetted.
+<code>amr</code> and <code>auth_time</code> do not apply to the agent platform and are not used in <code>apd</code>.
+Issuers <span class="bcp14">MUST NOT</span> include <code>ivm</code>, <code>amr</code>, <code>aml</code>, or <code>auth_time</code> as top-level claims in a KYAPay token, and recipients <span class="bcp14">MUST</span> ignore them if they appear there.<a href="#section-3.4.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.4.2-5">Additional sub-claims <span class="bcp14">MAY</span> be defined and used.
+The recipient <span class="bcp14">MUST</span> ignore any unrecognized sub-claims.<a href="#section-3.4.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="agent-identity-aid-sub-claims">
@@ -2157,15 +2217,17 @@ The recipient <span class="bcp14">MUST</span> ignore any unrecognized sub-claims
           <h4 id="name-agent-identity-aid-sub-clai">
 <a href="#section-3.4.3" class="section-number selfRef">3.4.3. </a><a href="#name-agent-identity-aid-sub-clai" class="section-name selfRef">Agent Identity <code>aid</code> Sub-Claims</a>
           </h4>
-<p id="section-3.4.3-1">The <code>aid</code> claim is <span class="bcp14">REQUIRED</span>. It contains the following sub-claims.<a href="#section-3.4.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.4.3-1">The <code>aid</code> claim is <span class="bcp14">REQUIRED</span>. It identifies the agent, not the human principal
+on whose behalf the agent acts; claims about the human principal are carried
+in <code>hid</code>. It contains the following sub-claims.<a href="#section-3.4.3-1" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlNewline" id="section-3.4.3-2">
             <dt id="section-3.4.3-2.1">
 <code>id</code>:</dt>
             <dd style="margin-left: 1.5em" id="section-3.4.3-2.2">
               <p id="section-3.4.3-2.2.1"><span class="bcp14">REQUIRED</span> - Agent identifier. An issuer <span class="bcp14">MUST</span> use the same value for the same
 agent at the same Target service (<code>tsi</code>), and a different value at each
-Target service. The value <span class="bcp14">MUST NOT</span> be, or reveal, a directly identifying
-attribute, and values at different Target services <span class="bcp14">MUST NOT</span> be linkable to
+other Target. The value <span class="bcp14">MUST NOT</span> be, or reveal, a directly identifying
+attribute, and values at different Targets <span class="bcp14">MUST NOT</span> be linkable to
 one another without the issuer's cooperation.<a href="#section-3.4.3-2.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
@@ -2187,8 +2249,8 @@ token request originated. When present, it <span class="bcp14">MUST</span> be ca
 token request. It is a diagnostic aid, for example when investigating an
 incident, and is not an access-control signal: a recipient <span class="bcp14">MAY</span> use it as a weak
 corroborating signal only and <span class="bcp14">MUST NOT</span> treat it as sufficient on its own
-(<span><a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-using-kyapay-tokens-01#section-6.3" class="relref">Section 6.3</a> of [<a href="#I-D.skyfire-oauth-using-kyapay-tokens" class="cite xref">I-D.skyfire-oauth-using-kyapay-tokens</a>]</span>). It is personal
-data, subject to the privacy considerations in <a href="#privacy-considerations" class="auto internal xref">Section 6</a>.<a href="#section-3.4.3-2.6.1" class="pilcrow">¶</a></p>
+(<span><a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-using-kyapay-tokens-03#section-6.3" class="relref">Section 6.3</a> of [<a href="#I-D.skyfire-oauth-using-kyapay-tokens" class="cite xref">I-D.skyfire-oauth-using-kyapay-tokens</a>]</span>). It is personal
+data, subject to the privacy considerations in <a href="#privacy-considerations" class="auto internal xref">Section 7</a>.<a href="#section-3.4.3-2.6.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-3.4.3-2.7">
@@ -2538,27 +2600,46 @@ configured out of band and is not derived from the token.<a href="#section-4.1-1
           </h4>
 <ol start="1" type="1" class="normal type-1" id="section-4.1.1-1">
 <li id="section-4.1.1-1.1">
-              <p id="section-4.1.1-1.1.1"><code>alg</code> - The <code>alg</code> header parameter <span class="bcp14">MUST</span> be present and, to enable
-interoperability, it is <span class="bcp14">RECOMMENDED</span> that its value be <code>ES256</code> <span>[<a href="#RFC7518" class="cite xref">RFC7518</a>]</span>.
-Recipients <span class="bcp14">MUST</span> reject any token whose <code>alg</code> value is not supported by both
-parties, including <code>none</code> <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>.<a href="#section-4.1.1-1.1.1" class="pilcrow">¶</a></p>
+              <p id="section-4.1.1-1.1.1"><code>alg</code> - The <code>alg</code> header parameter <span class="bcp14">MUST</span> be present. Recipients <span class="bcp14">MUST</span> support
+<code>ES256</code> <span>[<a href="#RFC7518" class="cite xref">RFC7518</a>]</span>, and <span class="bcp14">MUST</span> accept it from any issuer they trust whose JWK
+Set publishes an <code>ES256</code> key. Issuers <span class="bcp14">MUST</span> use <code>ES256</code>, or an algorithm that
+they know every recipient of the token accepts.<a href="#section-4.1.1-1.1.1" class="pilcrow">¶</a></p>
 <p id="section-4.1.1-1.1.2">
-Recipients <span class="bcp14">MUST</span> use the signature algorithm in the token.
-The key is obtained from the
-issuer's JWK Set (item 2); a token is verified with that algorithm and that
-key, or rejected. In particular, a recipient <span class="bcp14">MUST NOT</span> accept a token that
-would require interpreting an Elliptic Curve public key as a symmetric key.<a href="#section-4.1.1-1.1.2" class="pilcrow">¶</a></p>
+A recipient <span class="bcp14">MUST</span> determine the set of algorithms it will accept for a given
+issuer, limited
+to those for which the issuer's JWK Set publishes a suitable key.
+The set
+<span class="bcp14">MUST NOT</span> be derived from the token. A token whose <code>alg</code> value is absent from,
+or outside, that set <span class="bcp14">MUST</span> be rejected, including the value <code>none</code> <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>
+and any symmetric (MAC) algorithm, since an issuer's JWK Set publishes only
+public keys. Verification is then performed using the algorithm named in the
+token and the key obtained from the issuer's JWK Set, or the token is
+rejected.<a href="#section-4.1.1-1.1.2" class="pilcrow">¶</a></p>
 <p id="section-4.1.1-1.1.3">
+Together, these guarantee that any conforming recipient can verify a token
+whose recipients the issuer does not know in advance, without constraining
+which algorithm a deployment uses. Implementations remain free to support and use others,
+including post-quantum algorithms as they are standardized; this requirement
+is a floor for interoperability, not a ceiling on agility.<a href="#section-4.1.1-1.1.3" class="pilcrow">¶</a></p>
+<p id="section-4.1.1-1.1.4">
 Where the key retrieved from the issuer's JWK Set carries an <code>alg</code> or <code>use</code>
 parameter, the recipient <span class="bcp14">MUST</span> confirm it is consistent with
-the parameters of the issued token, and reject the token otherwise.<a href="#section-4.1.1-1.1.3" class="pilcrow">¶</a></p>
+the parameters of the issued token, and reject the token otherwise.<a href="#section-4.1.1-1.1.4" class="pilcrow">¶</a></p>
 </li>
             <li id="section-4.1.1-1.2">
               <p id="section-4.1.1-1.2.1"><code>kid</code> - The <code>kid</code> claim <span class="bcp14">MUST</span> be present, and set to a valid Key ID present in
 the issuer's JWK Set, located as described in <a href="#key-discovery" class="auto internal xref">Section 3.2</a>.<a href="#section-4.1.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-4.1.1-1.3">
-              <p id="section-4.1.1-1.3.1"><code>typ</code> - The <code>typ</code> header parameter value <span class="bcp14">MUST</span> be one of: <code>kya+jwt</code>, <code>pay+jwt</code>, or <code>kya-pay+jwt</code>.<a href="#section-4.1.1-1.3.1" class="pilcrow">¶</a></p>
+              <p id="section-4.1.1-1.3.1"><code>typ</code> - The <code>typ</code> header parameter <span class="bcp14">MUST</span> be present, and its value <span class="bcp14">MUST</span> be one of:
+<code>kya+jwt</code>, <code>pay+jwt</code>, or <code>kya-pay+jwt</code>. As specified in <span><a href="https://rfc-editor.org/rfc/rfc7515#section-4.1.9" class="relref">Section 4.1.9</a> of [<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>,
+values are compared case-insensitively, and a value with the <code>application/</code> prefix,
+such as <code>application/kya+jwt</code>, is the same type. A token whose <code>typ</code> is absent or has
+any other value fails validation.
+A recipient <span class="bcp14">MUST</span> determine which of these types it accepts for a given request
+before validating a token. A token of one of these types that the recipient does not
+accept for that request is set aside: the recipient does not use it for that request,
+and does not treat it as having failed validation.<a href="#section-4.1.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
           </ol>
 </section>
@@ -2658,57 +2739,116 @@ the Validating KYA and PAY Tokens section.<a href="#section-4.2-1" class="pilcro
 </div>
 </section>
 </div>
-<div id="security-considerations">
+<div id="issuer-records">
 <section id="section-5">
+      <h2 id="name-issuer-records">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-issuer-records" class="section-name selfRef">Issuer Records</a>
+      </h2>
+<p id="section-5-1">An issuer vouches for the identities it has verified for the initiator of each
+token it issues. To stand behind that after the fact, an issuer <span class="bcp14">MUST</span> keep the
+following records.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlNewline" id="section-5-2">
+        <dt id="section-5-2.1">Verification Records:</dt>
+        <dd style="margin-left: 1.5em" id="section-5-2.2">
+          <p id="section-5-2.2.1">For each verification whose result a token asserts, of the human principal,
+the agent platform, the agent or a payment method: the methods used, the time
+of each step and who performed it, and references to the evidence examined.
+The <code>verifier</code> and <code>verification_id</code> sub-claims, where present, together
+identify this record. Where a
+separate verifier performed the verification, the issuer keeps the verifier's
+identity, the <code>verification_id</code> and the result, and the verifier keeps the
+rest of the record.<a href="#section-5-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-5-2.3">Authorization Records:</dt>
+        <dd style="margin-left: 1.5em" id="section-5-2.4">
+          <p id="section-5-2.4.1">For each disclosure that requires the principal's authorization, such as a
+directly identifying sub-claim or <code>verification_id</code>: which sub-claims were
+authorized, for which Target, who authorized them, when, and how
+(<a href="#privacy-considerations" class="auto internal xref">Section 7</a>). Where the agent platform collected
+the authorization, the record identifies the platform and when it asserted
+that the authorization was given.<a href="#section-5-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-5-2.5">Issuance Records:</dt>
+        <dd style="margin-left: 1.5em" id="section-5-2.6">
+          <p id="section-5-2.6.1">For each token issued: its <code>iss</code>, <code>jti</code>, <code>iat</code> and <code>exp</code>; its <code>sub</code>, <code>aud</code> and
+<code>tsi</code>; the <code>hid.id</code>, <code>apd.id</code> and <code>aid.id</code> it carries; and the verification and
+authorization records it relied on.<a href="#section-5-2.6.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-5-3">Together, these records let an issuer resolve a token, given its <code>iss</code> and
+<code>jti</code>, to the verifications and authorizations behind it, and find a
+verification given its verifier and <code>verification_id</code>.
+They support audit, dispute resolution, and the issuer's response to reports
+about a token (see the Feedback to the Token Issuer section of
+<span>[<a href="#I-D.skyfire-oauth-using-kyapay-tokens" class="cite xref">I-D.skyfire-oauth-using-kyapay-tokens</a>]</span>). This specification does not define an
+interface for querying them.<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-4">The records contain personal data. An issuer <span class="bcp14">MUST</span> protect them against
+unauthorized access.<a href="#section-5-4" class="pilcrow">¶</a></p>
+<p id="section-5-5">This specification does not set how long an issuer keeps these records, or when
+it discloses them to third parties such as courts or regulators. Both are set by
+the law and regulation that apply to the issuer, which differ by jurisdiction
+and sector: anti-money-laundering record-keeping rules, for example, set minimum
+retention periods, while data protection law limits retention to what is
+necessary. Neither affects how tokens are issued, presented or validated, so
+recipients need only know that the records exist and how to refer to them.<a href="#section-5-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="security-considerations">
+<section id="section-6">
       <h2 id="name-security-considerations">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
 <div id="general-jwt-practices">
-<section id="section-5.1">
+<section id="section-6.1">
         <h3 id="name-general-jwt-practices">
-<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-general-jwt-practices" class="section-name selfRef">General JWT Practices</a>
+<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-general-jwt-practices" class="section-name selfRef">General JWT Practices</a>
         </h3>
-<p id="section-5.1-1">When validating the JWTs described in this specification, implementers <span class="bcp14">SHOULD</span>
-follow the best practices and guidelines described in <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-1">When validating the JWTs described in this specification, implementers <span class="bcp14">MUST</span>
+follow the JSON Web Token Best Current Practices, BCP 225 <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="confidentiality-of-token-contents">
-<section id="section-5.2">
+<section id="section-6.2">
         <h3 id="name-confidentiality-of-token-co">
-<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-confidentiality-of-token-co" class="section-name selfRef">Confidentiality of Token Contents</a>
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-confidentiality-of-token-co" class="section-name selfRef">Confidentiality of Token Contents</a>
         </h3>
-<p id="section-5.2-1">The tokens defined in this specification are signed using JWS Compact
+<p id="section-6.2-1">The tokens defined in this specification are signed using JWS Compact
 Serialization. Signing provides integrity protection, not confidentiality. The
 claims in a token are encoded, not encrypted, and are readable by any party that
-obtains the token.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.2-2">Tokens defined in this specification carry identity claims about a human
+obtains the token.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.2-2">Tokens defined in this specification carry identity claims about a human
 principal and, in the case of PAY and KYA-PAY tokens, payment settlement
-information. Accordingly:<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+information. Accordingly:<a href="#section-6.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-5.2-3.1">
-            <p id="section-5.2-3.1.1">Tokens <span class="bcp14">MUST</span> be transmitted over a channel providing confidentiality, integrity
-and server authentication, such as TLS <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>.<a href="#section-5.2-3.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.2-3.1">
+            <p id="section-6.2-3.1.1">Tokens <span class="bcp14">MUST</span> be transmitted over a channel providing confidentiality, integrity
+and server authentication, such as TLS <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>.<a href="#section-6.2-3.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.2-3.2">
-            <p id="section-5.2-3.2.1">Tokens <span class="bcp14">MUST NOT</span> be written to logs, traces, analytics pipelines, or other
-persistent stores that are not required to process the transaction. An agent
+          <li class="normal" id="section-6.2-3.2">
+            <p id="section-6.2-3.2.1">Tokens <span class="bcp14">MUST NOT</span> be written to logs, traces, analytics pipelines, or other
+persistent stores that are not required to process the transaction or to meet
+audit, dispute-resolution, or legal retention obligations. Retained tokens <span class="bcp14">MUST</span>
+be protected against unauthorized access. An agent
 that obtains a token through a tool whose result is returned to a language
 model may be unable to keep the token out of that model's context or out of a
 transcript retained from it; the Token Exposure in the Agent Runtime section
 of <span>[<a href="#I-D.skyfire-oauth-using-kyapay-tokens" class="cite xref">I-D.skyfire-oauth-using-kyapay-tokens</a>]</span> describes how such a deployment
-treats the token.<a href="#section-5.2-3.2.1" class="pilcrow">¶</a></p>
+treats the token.<a href="#section-6.2-3.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.2-3.3">
-            <p id="section-5.2-3.3.1">Tokens <span class="bcp14">MUST NOT</span> be forwarded to parties other than those necessary to complete
-the interaction for which they were issued.<a href="#section-5.2-3.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-6.2-3.3">
+            <p id="section-6.2-3.3.1">Tokens <span class="bcp14">MUST NOT</span> be forwarded to parties other than those necessary to complete
+the interaction for which they were issued.<a href="#section-6.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.2-3.4">
-            <p id="section-5.2-3.4.1">Issuers <span class="bcp14">SHOULD</span> include only those claims necessary for the interaction for
+          <li class="normal" id="section-6.2-3.4">
+            <p id="section-6.2-3.4.1">Issuers <span class="bcp14">SHOULD</span> include only those claims necessary for the interaction for
 which the token is issued. Confidentiality risk is reduced most reliably by not
-carrying a claim at all.<a href="#section-5.2-3.4.1" class="pilcrow">¶</a></p>
+carrying a claim at all.<a href="#section-6.2-3.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.2-4">This specification does not define encryption of the token itself. Tokens are
+<p id="section-6.2-4">This specification does not define encryption of the token itself. Tokens are
 intended to be read by multiple independent parties along a single request path
 -- bot management and fraud systems at the edge, identity providers, and the
 target service -- none of which is known to the issuer at the time the token is
@@ -2717,23 +2857,23 @@ Encrypting the token to a single recipient would both require pre-established
 key exchange with that recipient and withhold the token's contents from the
 intermediaries that are its intended consumers. Confidentiality is therefore
 provided at the transport layer and by minimising token contents, not at the
-token layer.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
-<p id="section-5.2-5">The settlement information carried in a PAY or KYA-PAY token is additionally
+token layer.<a href="#section-6.2-4" class="pilcrow">¶</a></p>
+<p id="section-6.2-5">The settlement information carried in a PAY or KYA-PAY token is additionally
 protected by its own construction rather than by encryption: the network
 restricts the credential to the transaction bound in the token, and its
 accompanying cryptogram is single-use, so a captured token yields no reusable
-payment instrument.<a href="#section-5.2-5" class="pilcrow">¶</a></p>
+payment instrument.<a href="#section-6.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="settlement-credential-handling">
-<section id="section-5.3">
+<section id="section-6.3">
         <h3 id="name-settlement-credential-handl">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-settlement-credential-handl" class="section-name selfRef">Settlement Credential Handling</a>
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-settlement-credential-handl" class="section-name selfRef">Settlement Credential Handling</a>
         </h3>
-<p id="section-5.3-1">The <code>sti</code> claim of a PAY or KYA-PAY token carries a settlement instrument. When
+<p id="section-6.3-1">The <code>sti</code> claim of a PAY or KYA-PAY token carries a settlement instrument. When
 <code>stp</code> is <code>card</code>, that instrument is a payment token issued by a payment network
-and accompanied by a single-use token cryptogram (<a href="#sti" class="auto internal xref">Section 3.5.1</a>).<a href="#section-5.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.3-2">For entities other than Token Service Providers, a Payment Token that is defined
+and accompanied by a single-use token cryptogram (<a href="#sti" class="auto internal xref">Section 3.5.1</a>).<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<p id="section-6.3-2">For entities other than Token Service Providers, a Payment Token that is defined
 and used in accordance with the EMV Payment Tokenisation Specification and that
 exists outside the Token Service Provider's token data environment is not
 Account Data and is not in scope for PCI DSS <span>[<a href="#PCI-FAQ-1326" class="cite xref">PCI-FAQ-1326</a>]</span>. Receiving,
@@ -2741,60 +2881,60 @@ inspecting, or forwarding a token defined in this specification therefore does
 not of itself bring a recipient within that scope. That determination concerns
 the payment token, not the recipient's wider environment: a system that also
 stores, processes, or transmits Account Data, or is connected to one that does,
-remains in scope.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.3-3"><a href="#card-settlement-scope" class="auto internal xref">Section 3.5.2</a> prohibits Account Data in any token. A token that
+remains in scope.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
+<p id="section-6.3-3"><a href="#card-settlement-scope" class="auto internal xref">Section 3.5.2</a> prohibits Account Data in any token. A token that
 carried it would bring every system that processes it within PCI DSS scope, for
-which this specification provides no confidentiality mechanism.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+which this specification provides no confidentiality mechanism.<a href="#section-6.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="token-lifetime">
-<section id="section-5.4">
+<section id="section-6.4">
         <h3 id="name-token-lifetime">
-<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-token-lifetime" class="section-name selfRef">Token Lifetime</a>
+<a href="#section-6.4" class="section-number selfRef">6.4. </a><a href="#name-token-lifetime" class="section-name selfRef">Token Lifetime</a>
         </h3>
-<p id="section-5.4-1">The <code>exp</code> claim of a token carrying a settlement instrument <span class="bcp14">SHOULD NOT</span> extend
+<p id="section-6.4-1">The <code>exp</code> claim of a token carrying a settlement instrument <span class="bcp14">SHOULD NOT</span> extend
 beyond the validity period of that instrument. The token cryptograms that
 accompany agentic payment credentials are single-use and short-lived; their
 validity period is determined and enforced by the payment network. Issuing a
 long-lived token around a short-lived credential provides no benefit and widens
-the window in which a captured token can be replayed.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
-<p id="section-5.4-2">More generally, issuers <span class="bcp14">SHOULD</span> set <code>exp</code> to the shortest value compatible with
-the intended interaction.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
+the window in which a captured token can be replayed.<a href="#section-6.4-1" class="pilcrow">¶</a></p>
+<p id="section-6.4-2">More generally, issuers <span class="bcp14">SHOULD</span> set <code>exp</code> to the shortest value compatible with
+the intended interaction.<a href="#section-6.4-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="bearer-semantics">
-<section id="section-5.5">
+<section id="section-6.5">
         <h3 id="name-bearer-semantics-and-proof-">
-<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-bearer-semantics-and-proof-" class="section-name selfRef">Bearer Semantics and Proof of Possession</a>
+<a href="#section-6.5" class="section-number selfRef">6.5. </a><a href="#name-bearer-semantics-and-proof-" class="section-name selfRef">Bearer Semantics and Proof of Possession</a>
         </h3>
-<p id="section-5.5-1">Tokens defined in this specification are bearer tokens unless they carry a
+<p id="section-6.5-1">Tokens defined in this specification are bearer tokens unless they carry a
 confirmation method: any party in possession of such a token can present it. For
 bearer tokens, the protections above -- transport confidentiality, restricted
 forwarding, short lifetimes, and audience restriction via the <code>aud</code> claim -- are
-the primary defences against capture and replay.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
-<p id="section-5.5-2">A token <span class="bcp14">MAY</span> carry a <code>cnf</code> claim <span>[<a href="#RFC7800" class="cite xref">RFC7800</a>]</span> binding it to a public key held by
+the primary defences against capture and replay.<a href="#section-6.5-1" class="pilcrow">¶</a></p>
+<p id="section-6.5-2">A token <span class="bcp14">MAY</span> carry a <code>cnf</code> claim <span>[<a href="#RFC7800" class="cite xref">RFC7800</a>]</span> binding it to a public key held by
 the agent. A token carrying <code>cnf</code> is sender-constrained rather than bearer:
 possession of the token alone is insufficient, and a recipient requires the
-presenter to demonstrate possession of the confirmation key on each request.<a href="#section-5.5-2" class="pilcrow">¶</a></p>
-<p id="section-5.5-3">Recipient behaviour for tokens carrying <code>cnf</code> -- including the requirement to
+presenter to demonstrate possession of the confirmation key on each request.<a href="#section-6.5-2" class="pilcrow">¶</a></p>
+<p id="section-6.5-3">Recipient behaviour for tokens carrying <code>cnf</code> -- including the requirement to
 verify an HTTP Message Signature <span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span> over the confirmation key, and to
 reject requests where that signature is absent or invalid -- is specified in
-<span>[<a href="#I-D.skyfire-oauth-using-kyapay-tokens" class="cite xref">I-D.skyfire-oauth-using-kyapay-tokens</a>]</span>.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
-<p id="section-5.5-4">Issuers <span class="bcp14">SHOULD</span> include <code>cnf</code> where the agent holds a suitable key and the target
+<span>[<a href="#I-D.skyfire-oauth-using-kyapay-tokens" class="cite xref">I-D.skyfire-oauth-using-kyapay-tokens</a>]</span>.<a href="#section-6.5-3" class="pilcrow">¶</a></p>
+<p id="section-6.5-4">Issuers <span class="bcp14">SHOULD</span> include <code>cnf</code> where the agent holds a suitable key and the target
 is expected to enforce it. Issuers <span class="bcp14">MUST NOT</span> rely on <code>cnf</code> as a substitute for
 the bearer-token protections above, since a token carrying <code>cnf</code> may still be
-presented to a recipient that does not enforce it.<a href="#section-5.5-4" class="pilcrow">¶</a></p>
+presented to a recipient that does not enforce it.<a href="#section-6.5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="identity-binding">
-<section id="section-5.6">
+<section id="section-6.6">
         <h3 id="name-identity-binding">
-<a href="#section-5.6" class="section-number selfRef">5.6. </a><a href="#name-identity-binding" class="section-name selfRef">Identity Binding</a>
+<a href="#section-6.6" class="section-number selfRef">6.6. </a><a href="#name-identity-binding" class="section-name selfRef">Identity Binding</a>
         </h3>
-<p id="section-5.6-1">The subject binds the human principal, the agent platform and the agent
+<p id="section-6.6-1">The subject binds the human principal, the agent platform and the agent
 together, and the issuer's signature covers all of them. A recipient can
 therefore verify that the issuer associated the parties named by the token
-(see <a href="#bearer-semantics" class="auto internal xref">Section 5.5</a>). Modifying any of those claims within a token
+(see <a href="#bearer-semantics" class="auto internal xref">Section 6.5</a>). Modifying any of those claims within a token
 invalidates its signature. Combining claims taken from two separately signed
 tokens does not invalidate either signature, so a recipient that correlates
 tokens <span class="bcp14">MUST</span> check that both carry the same <code>iss</code> and <code>sub</code> values before
@@ -2802,17 +2942,17 @@ treating them as referring to the same initiator. Because the subject is
 stable at a Target service while the bound identities are unchanged,
 a recipient at that service <span class="bcp14">MAY</span> use <code>sub</code> as a stable key for that combination, for example to
 rate-limit or isolate a particular agent without affecting other agents acting
-for the same principal.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
+for the same principal.<a href="#section-6.6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="privacy-considerations">
-<section id="section-6">
+<section id="section-7">
       <h2 id="name-privacy-considerations">
-<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
       </h2>
-<p id="section-6-1">By default, a KYA token identifies the human principal only by
+<p id="section-7-1">By default, a KYA token identifies the human principal only by
 <code>hid.id</code>. Directly identifying sub-claims such as <code>email</code>,
 <code>phone_number</code> or names are disclosed only when a Target requires
 them for the action at hand, as stated in its decline response or
@@ -2823,10 +2963,11 @@ collected it <span class="bcp14">MUST</span> be able to demonstrate that it was 
 counts as sufficient evidence may depend on applicable law and
 regulation. Targets <span class="bcp14">SHOULD NOT</span> require directly identifying
 sub-claims for actions that do not need them, such as browsing a
-catalog.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">A token carrying only <code>hid.id</code> is pseudonymous, not anonymous.
-<code>hid.id</code>, <code>sub</code> and <code>aid.id</code> are each specific to one Target
-service and different at every other Target service. At a given
+catalog.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">A token carrying only <code>hid.id</code> is pseudonymous, not anonymous.
+<code>hid.id</code>, <code>sub</code> and <code>aid.id</code> are each different at every other
+Target; whether the services of one Target share a value is left to
+the issuer. At a given
 service, <code>hid.id</code> is stable for a principal returning through a given
 agent platform, whatever the agent, while <code>sub</code> and <code>aid.id</code> are
 stable for one agent of that principal and change with the agent.
@@ -2835,370 +2976,370 @@ the principal from these values. <code>apd</code> identifies the agent platform
 and is the same at every Target. <code>aid.name</code> is also the same at every
 Target, so where an agent acts for a single principal, its name can
 link that principal's activity across Targets. Directly identifying
-sub-claims link wherever they are disclosed.<a href="#section-6-2" class="pilcrow">¶</a></p>
-<p id="section-6-3">KYAPay tokens are designed to convey the information that
+sub-claims link wherever they are disclosed.<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-3">KYAPay tokens are designed to convey the information that
 an agent is acting on behalf of a principal - a person or organization.
 To do this, they will necessarily contain information about that principal
 that can be verified and utilized by participants in the system.
 Participants should therefore only share these tokens with other legitimate
 participants and not make their contents public or disclose them to
-unknown or untrustworthy parties.<a href="#section-6-3" class="pilcrow">¶</a></p>
-<p id="section-6-4">Consent of the principal represented to participate in the interactions is vital.
+unknown or untrustworthy parties.<a href="#section-7-3" class="pilcrow">¶</a></p>
+<p id="section-7-4">Consent of the principal represented to participate in the interactions is vital.
 If I authorize an agent to shop for a widget at given price,
 it's legitimate for the agent to carry enough information about me
 to the merchant to be able to do this for me.
 Whereas, if an agent claims to be shopping for me but does not have my authorization
-to do so, my privacy and possibly also my financial integrity are being violated.<a href="#section-6-4" class="pilcrow">¶</a></p>
-<p id="section-6-5">The principle of minimal disclosure should be employed.
+to do so, my privacy and possibly also my financial integrity are being violated.<a href="#section-7-4" class="pilcrow">¶</a></p>
+<p id="section-7-5">The principle of minimal disclosure should be employed.
 Only the information needed to facilitate the intended interactions
-should be placed in the tokens and conveyed to participants.<a href="#section-6-5" class="pilcrow">¶</a></p>
+should be placed in the tokens and conveyed to participants.<a href="#section-7-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
-<section id="section-7">
+<section id="section-8">
       <h2 id="name-iana-considerations">
-<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
 <div id="json-web-token-claims-registration">
-<section id="section-7.1">
+<section id="section-8.1">
         <h3 id="name-json-web-token-claims-regis">
-<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-json-web-token-claims-regis" class="section-name selfRef">JSON Web Token Claims Registration</a>
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-json-web-token-claims-regis" class="section-name selfRef">JSON Web Token Claims Registration</a>
         </h3>
-<p id="section-7.1-1">This specification registers the following Claims in
+<p id="section-8.1-1">This specification registers the following Claims in
 the IANA "JSON Web Token Claims" registry <span>[<a href="#IANA.JWT.Claims" class="cite xref">IANA.JWT.Claims</a>]</span>
-established by <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+established by <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
 <div id="tdm-claim">
-<section id="section-7.1.1">
+<section id="section-8.1.1">
           <h4 id="name-tdm-claim">
-<a href="#section-7.1.1" class="section-number selfRef">7.1.1. </a><a href="#name-tdm-claim" class="section-name selfRef">"tdm" Claim</a>
+<a href="#section-8.1.1" class="section-number selfRef">8.1.1. </a><a href="#name-tdm-claim" class="section-name selfRef">"tdm" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.1-1.1">
-              <p id="section-7.1.1-1.1.1">Claim Name: tdm<a href="#section-7.1.1-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.1-1.1">
+              <p id="section-8.1.1-1.1.1">Claim Name: tdm<a href="#section-8.1.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.1-1.2">
-              <p id="section-7.1.1-1.2.1">Claim Description: Target domain the token is intended for<a href="#section-7.1.1-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.1-1.2">
+              <p id="section-8.1.1-1.2.1">Claim Description: Target domain the token is intended for<a href="#section-8.1.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.1-1.3">
-              <p id="section-7.1.1-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.1-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.1-1.3">
+              <p id="section-8.1.1-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.1-1.4">
-              <p id="section-7.1.1-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-7.1.1-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.1-1.4">
+              <p id="section-8.1.1-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-8.1.1-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="tsi-claim">
-<section id="section-7.1.2">
+<section id="section-8.1.2">
           <h4 id="name-tsi-claim">
-<a href="#section-7.1.2" class="section-number selfRef">7.1.2. </a><a href="#name-tsi-claim" class="section-name selfRef">"tsi" Claim</a>
+<a href="#section-8.1.2" class="section-number selfRef">8.1.2. </a><a href="#name-tsi-claim" class="section-name selfRef">"tsi" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.2-1.1">
-              <p id="section-7.1.2-1.1.1">Claim Name: tsi<a href="#section-7.1.2-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.2-1.1">
+              <p id="section-8.1.2-1.1.1">Claim Name: tsi<a href="#section-8.1.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.2-1.2">
-              <p id="section-7.1.2-1.2.1">Claim Description: Target Service ID that this token was created for<a href="#section-7.1.2-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.2-1.2">
+              <p id="section-8.1.2-1.2.1">Claim Description: Target Service ID that this token was created for<a href="#section-8.1.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.2-1.3">
-              <p id="section-7.1.2-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.2-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.2-1.3">
+              <p id="section-8.1.2-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.2-1.4">
-              <p id="section-7.1.2-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-7.1.2-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.2-1.4">
+              <p id="section-8.1.2-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-8.1.2-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="ori-claim">
-<section id="section-7.1.3">
+<section id="section-8.1.3">
           <h4 id="name-ori-claim">
-<a href="#section-7.1.3" class="section-number selfRef">7.1.3. </a><a href="#name-ori-claim" class="section-name selfRef">"ori" Claim</a>
+<a href="#section-8.1.3" class="section-number selfRef">8.1.3. </a><a href="#name-ori-claim" class="section-name selfRef">"ori" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.3-1.1">
-              <p id="section-7.1.3-1.1.1">Claim Name: ori<a href="#section-7.1.3-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.3-1.1">
+              <p id="section-8.1.3-1.1.1">Claim Name: ori<a href="#section-8.1.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.3-1.2">
-              <p id="section-7.1.3-1.2.1">Claim Description: URL of the token's originator<a href="#section-7.1.3-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.3-1.2">
+              <p id="section-8.1.3-1.2.1">Claim Description: URL of the token's originator<a href="#section-8.1.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.3-1.3">
-              <p id="section-7.1.3-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.3-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.3-1.3">
+              <p id="section-8.1.3-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.3-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.3-1.4">
-              <p id="section-7.1.3-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-7.1.3-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.3-1.4">
+              <p id="section-8.1.3-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-8.1.3-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="env-claim">
-<section id="section-7.1.4">
+<section id="section-8.1.4">
           <h4 id="name-env-claim">
-<a href="#section-7.1.4" class="section-number selfRef">7.1.4. </a><a href="#name-env-claim" class="section-name selfRef">"env" Claim</a>
+<a href="#section-8.1.4" class="section-number selfRef">8.1.4. </a><a href="#name-env-claim" class="section-name selfRef">"env" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.4-1.1">
-              <p id="section-7.1.4-1.1.1">Claim Name: env<a href="#section-7.1.4-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.4-1.1">
+              <p id="section-8.1.4-1.1.1">Claim Name: env<a href="#section-8.1.4-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.4-1.2">
-              <p id="section-7.1.4-1.2.1">Claim Description: Issuer environment (such as "production" or "sandbox")<a href="#section-7.1.4-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.4-1.2">
+              <p id="section-8.1.4-1.2.1">Claim Description: Issuer environment (such as "production" or "sandbox")<a href="#section-8.1.4-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.4-1.3">
-              <p id="section-7.1.4-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.4-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.4-1.3">
+              <p id="section-8.1.4-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.4-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.4-1.4">
-              <p id="section-7.1.4-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-7.1.4-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.4-1.4">
+              <p id="section-8.1.4-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-8.1.4-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="itg-claim">
-<section id="section-7.1.5">
+<section id="section-8.1.5">
           <h4 id="name-itg-claim">
-<a href="#section-7.1.5" class="section-number selfRef">7.1.5. </a><a href="#name-itg-claim" class="section-name selfRef">"itg" Claim</a>
+<a href="#section-8.1.5" class="section-number selfRef">8.1.5. </a><a href="#name-itg-claim" class="section-name selfRef">"itg" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.5-1.1">
-              <p id="section-7.1.5-1.1.1">Claim Name: itg<a href="#section-7.1.5-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.5-1.1">
+              <p id="section-8.1.5-1.1.1">Claim Name: itg<a href="#section-8.1.5-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.5-1.2">
-              <p id="section-7.1.5-1.2.1">Claim Description: Initiator tag, an opaque reference ID internal to the initiator<a href="#section-7.1.5-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.5-1.2">
+              <p id="section-8.1.5-1.2.1">Claim Description: Initiator tag, an opaque reference ID internal to the initiator<a href="#section-8.1.5-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.5-1.3">
-              <p id="section-7.1.5-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.5-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.5-1.3">
+              <p id="section-8.1.5-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.5-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.5-1.4">
-              <p id="section-7.1.5-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-7.1.5-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.5-1.4">
+              <p id="section-8.1.5-1.4.1">Reference: <a href="#common-claims" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-8.1.5-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="hid-claim">
-<section id="section-7.1.6">
+<section id="section-8.1.6">
           <h4 id="name-hid-claim">
-<a href="#section-7.1.6" class="section-number selfRef">7.1.6. </a><a href="#name-hid-claim" class="section-name selfRef">"hid" Claim</a>
+<a href="#section-8.1.6" class="section-number selfRef">8.1.6. </a><a href="#name-hid-claim" class="section-name selfRef">"hid" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.6-1.1">
-              <p id="section-7.1.6-1.1.1">Claim Name: hid<a href="#section-7.1.6-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.6-1.1">
+              <p id="section-8.1.6-1.1.1">Claim Name: hid<a href="#section-8.1.6-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.6-1.2">
-              <p id="section-7.1.6-1.2.1">Claim Description: JSON structure containing human identity claims<a href="#section-7.1.6-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.6-1.2">
+              <p id="section-8.1.6-1.2.1">Claim Description: JSON structure containing human identity claims<a href="#section-8.1.6-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.6-1.3">
-              <p id="section-7.1.6-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.6-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.6-1.3">
+              <p id="section-8.1.6-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.6-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.6-1.4">
-              <p id="section-7.1.6-1.4.1">Reference: <a href="#kya-token" class="auto internal xref">Section 3.4</a> of this specification<a href="#section-7.1.6-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.6-1.4">
+              <p id="section-8.1.6-1.4.1">Reference: <a href="#kya-token" class="auto internal xref">Section 3.4</a> of this specification<a href="#section-8.1.6-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="apd-claim">
-<section id="section-7.1.7">
+<section id="section-8.1.7">
           <h4 id="name-apd-claim">
-<a href="#section-7.1.7" class="section-number selfRef">7.1.7. </a><a href="#name-apd-claim" class="section-name selfRef">"apd" Claim</a>
+<a href="#section-8.1.7" class="section-number selfRef">8.1.7. </a><a href="#name-apd-claim" class="section-name selfRef">"apd" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.7-1.1">
-              <p id="section-7.1.7-1.1.1">Claim Name: apd<a href="#section-7.1.7-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.7-1.1">
+              <p id="section-8.1.7-1.1.1">Claim Name: apd<a href="#section-8.1.7-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.7-1.2">
-              <p id="section-7.1.7-1.2.1">Claim Description: JSON structure containing agent platform identity claims<a href="#section-7.1.7-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.7-1.2">
+              <p id="section-8.1.7-1.2.1">Claim Description: JSON structure containing agent platform identity claims<a href="#section-8.1.7-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.7-1.3">
-              <p id="section-7.1.7-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.7-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.7-1.3">
+              <p id="section-8.1.7-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.7-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.7-1.4">
-              <p id="section-7.1.7-1.4.1">Reference: <a href="#kya-token" class="auto internal xref">Section 3.4</a> of this specification<a href="#section-7.1.7-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.7-1.4">
+              <p id="section-8.1.7-1.4.1">Reference: <a href="#kya-token" class="auto internal xref">Section 3.4</a> of this specification<a href="#section-8.1.7-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="aid-claim">
-<section id="section-7.1.8">
+<section id="section-8.1.8">
           <h4 id="name-aid-claim">
-<a href="#section-7.1.8" class="section-number selfRef">7.1.8. </a><a href="#name-aid-claim" class="section-name selfRef">"aid" Claim</a>
+<a href="#section-8.1.8" class="section-number selfRef">8.1.8. </a><a href="#name-aid-claim" class="section-name selfRef">"aid" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.8-1.1">
-              <p id="section-7.1.8-1.1.1">Claim Name: aid<a href="#section-7.1.8-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.8-1.1">
+              <p id="section-8.1.8-1.1.1">Claim Name: aid<a href="#section-8.1.8-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.8-1.2">
-              <p id="section-7.1.8-1.2.1">Claim Description: JSON structure containing agent identity claims<a href="#section-7.1.8-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.8-1.2">
+              <p id="section-8.1.8-1.2.1">Claim Description: JSON structure containing agent identity claims<a href="#section-8.1.8-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.8-1.3">
-              <p id="section-7.1.8-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.8-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.8-1.3">
+              <p id="section-8.1.8-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.8-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.8-1.4">
-              <p id="section-7.1.8-1.4.1">Reference: <a href="#kya-token" class="auto internal xref">Section 3.4</a> of this specification<a href="#section-7.1.8-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.8-1.4">
+              <p id="section-8.1.8-1.4.1">Reference: <a href="#kya-token" class="auto internal xref">Section 3.4</a> of this specification<a href="#section-8.1.8-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="tpr-claim">
-<section id="section-7.1.9">
+<section id="section-8.1.9">
           <h4 id="name-tpr-claim">
-<a href="#section-7.1.9" class="section-number selfRef">7.1.9. </a><a href="#name-tpr-claim" class="section-name selfRef">"tpr" Claim</a>
+<a href="#section-8.1.9" class="section-number selfRef">8.1.9. </a><a href="#name-tpr-claim" class="section-name selfRef">"tpr" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.9-1.1">
-              <p id="section-7.1.9-1.1.1">Claim Name: tpr<a href="#section-7.1.9-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.9-1.1">
+              <p id="section-8.1.9-1.1.1">Claim Name: tpr<a href="#section-8.1.9-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.9-1.2">
-              <p id="section-7.1.9-1.2.1">Claim Description: JSON string representing target service price in currency units<a href="#section-7.1.9-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.9-1.2">
+              <p id="section-8.1.9-1.2.1">Claim Description: JSON string representing target service price in currency units<a href="#section-8.1.9-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.9-1.3">
-              <p id="section-7.1.9-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.9-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.9-1.3">
+              <p id="section-8.1.9-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.9-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.9-1.4">
-              <p id="section-7.1.9-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.1.9-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.9-1.4">
+              <p id="section-8.1.9-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.1.9-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="tps-claim">
-<section id="section-7.1.10">
+<section id="section-8.1.10">
           <h4 id="name-tps-claim">
-<a href="#section-7.1.10" class="section-number selfRef">7.1.10. </a><a href="#name-tps-claim" class="section-name selfRef">"tps" Claim</a>
+<a href="#section-8.1.10" class="section-number selfRef">8.1.10. </a><a href="#name-tps-claim" class="section-name selfRef">"tps" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.10-1.1">
-              <p id="section-7.1.10-1.1.1">Claim Name: tps<a href="#section-7.1.10-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.10-1.1">
+              <p id="section-8.1.10-1.1.1">Claim Name: tps<a href="#section-8.1.10-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.10-1.2">
-              <p id="section-7.1.10-1.2.1">Claim Description: Target pricing scheme, which represents a way for the target list how it charges for its service or content<a href="#section-7.1.10-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.10-1.2">
+              <p id="section-8.1.10-1.2.1">Claim Description: Target pricing scheme, which represents a way for the target list how it charges for its service or content<a href="#section-8.1.10-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.10-1.3">
-              <p id="section-7.1.10-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.10-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.10-1.3">
+              <p id="section-8.1.10-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.10-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.10-1.4">
-              <p id="section-7.1.10-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.1.10-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.10-1.4">
+              <p id="section-8.1.10-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.1.10-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="amt-claim">
-<section id="section-7.1.11">
+<section id="section-8.1.11">
           <h4 id="name-amt-claim">
-<a href="#section-7.1.11" class="section-number selfRef">7.1.11. </a><a href="#name-amt-claim" class="section-name selfRef">"amt" Claim</a>
+<a href="#section-8.1.11" class="section-number selfRef">8.1.11. </a><a href="#name-amt-claim" class="section-name selfRef">"amt" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.11-1.1">
-              <p id="section-7.1.11-1.1.1">Claim Name: amt<a href="#section-7.1.11-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.11-1.1">
+              <p id="section-8.1.11-1.1.1">Claim Name: amt<a href="#section-8.1.11-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.11-1.2">
-              <p id="section-7.1.11-1.2.1">Claim Description: JSON string representing token amount in currency units<a href="#section-7.1.11-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.11-1.2">
+              <p id="section-8.1.11-1.2.1">Claim Description: JSON string representing token amount in currency units<a href="#section-8.1.11-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.11-1.3">
-              <p id="section-7.1.11-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.11-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.11-1.3">
+              <p id="section-8.1.11-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.11-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.11-1.4">
-              <p id="section-7.1.11-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.1.11-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.11-1.4">
+              <p id="section-8.1.11-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.1.11-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cur-claim">
-<section id="section-7.1.12">
+<section id="section-8.1.12">
           <h4 id="name-cur-claim">
-<a href="#section-7.1.12" class="section-number selfRef">7.1.12. </a><a href="#name-cur-claim" class="section-name selfRef">"cur" Claim</a>
+<a href="#section-8.1.12" class="section-number selfRef">8.1.12. </a><a href="#name-cur-claim" class="section-name selfRef">"cur" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.12-1.1">
-              <p id="section-7.1.12-1.1.1">Claim Name: cur<a href="#section-7.1.12-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.12-1.1">
+              <p id="section-8.1.12-1.1.1">Claim Name: cur<a href="#section-8.1.12-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.12-1.2">
-              <p id="section-7.1.12-1.2.1">Claim Description: Currency unit, represented as an ISO 4217 three letter code, such as "EUR"<a href="#section-7.1.12-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.12-1.2">
+              <p id="section-8.1.12-1.2.1">Claim Description: Currency unit, represented as an ISO 4217 three letter code, such as "EUR"<a href="#section-8.1.12-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.12-1.3">
-              <p id="section-7.1.12-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.12-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.12-1.3">
+              <p id="section-8.1.12-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.12-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.12-1.4">
-              <p id="section-7.1.12-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.1.12-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.12-1.4">
+              <p id="section-8.1.12-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.1.12-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="val-claim">
-<section id="section-7.1.13">
+<section id="section-8.1.13">
           <h4 id="name-val-claim">
-<a href="#section-7.1.13" class="section-number selfRef">7.1.13. </a><a href="#name-val-claim" class="section-name selfRef">"val" Claim</a>
+<a href="#section-8.1.13" class="section-number selfRef">8.1.13. </a><a href="#name-val-claim" class="section-name selfRef">"val" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.13-1.1">
-              <p id="section-7.1.13-1.1.1">Claim Name: val<a href="#section-7.1.13-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.13-1.1">
+              <p id="section-8.1.13-1.1.1">Claim Name: val<a href="#section-8.1.13-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.13-1.2">
-              <p id="section-7.1.13-1.2.1">Claim Description: JSON string representing token amount in settlement network's units<a href="#section-7.1.13-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.13-1.2">
+              <p id="section-8.1.13-1.2.1">Claim Description: JSON string representing token amount in settlement network's units<a href="#section-8.1.13-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.13-1.3">
-              <p id="section-7.1.13-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.13-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.13-1.3">
+              <p id="section-8.1.13-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.13-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.13-1.4">
-              <p id="section-7.1.13-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.1.13-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.13-1.4">
+              <p id="section-8.1.13-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.1.13-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="mnr-claim">
-<section id="section-7.1.14">
+<section id="section-8.1.14">
           <h4 id="name-mnr-claim">
-<a href="#section-7.1.14" class="section-number selfRef">7.1.14. </a><a href="#name-mnr-claim" class="section-name selfRef">"mnr" Claim</a>
+<a href="#section-8.1.14" class="section-number selfRef">8.1.14. </a><a href="#name-mnr-claim" class="section-name selfRef">"mnr" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.14-1.1">
-              <p id="section-7.1.14-1.1.1">Claim Name: mnr<a href="#section-7.1.14-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.14-1.1">
+              <p id="section-8.1.14-1.1.1">Claim Name: mnr<a href="#section-8.1.14-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.14-1.2">
-              <p id="section-7.1.14-1.2.1">Claim Description: JSON number representing maximum number of requests<a href="#section-7.1.14-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.14-1.2">
+              <p id="section-8.1.14-1.2.1">Claim Description: JSON number representing maximum number of requests<a href="#section-8.1.14-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.14-1.3">
-              <p id="section-7.1.14-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.14-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.14-1.3">
+              <p id="section-8.1.14-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.14-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.14-1.4">
-              <p id="section-7.1.14-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.1.14-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.14-1.4">
+              <p id="section-8.1.14-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.1.14-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="stp-claim">
-<section id="section-7.1.15">
+<section id="section-8.1.15">
           <h4 id="name-stp-claim">
-<a href="#section-7.1.15" class="section-number selfRef">7.1.15. </a><a href="#name-stp-claim" class="section-name selfRef">"stp" Claim</a>
+<a href="#section-8.1.15" class="section-number selfRef">8.1.15. </a><a href="#name-stp-claim" class="section-name selfRef">"stp" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.15-1.1">
-              <p id="section-7.1.15-1.1.1">Claim Name: stp<a href="#section-7.1.15-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.15-1.1">
+              <p id="section-8.1.15-1.1.1">Claim Name: stp<a href="#section-8.1.15-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.15-1.2">
-              <p id="section-7.1.15-1.2.1">Claim Description: Settlement type<a href="#section-7.1.15-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.15-1.2">
+              <p id="section-8.1.15-1.2.1">Claim Description: Settlement type<a href="#section-8.1.15-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.15-1.3">
-              <p id="section-7.1.15-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.15-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.15-1.3">
+              <p id="section-8.1.15-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.15-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.15-1.4">
-              <p id="section-7.1.15-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.1.15-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.15-1.4">
+              <p id="section-8.1.15-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.1.15-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="sti-claim">
-<section id="section-7.1.16">
+<section id="section-8.1.16">
           <h4 id="name-sti-claim">
-<a href="#section-7.1.16" class="section-number selfRef">7.1.16. </a><a href="#name-sti-claim" class="section-name selfRef">"sti" Claim</a>
+<a href="#section-8.1.16" class="section-number selfRef">8.1.16. </a><a href="#name-sti-claim" class="section-name selfRef">"sti" Claim</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.1.16-1.1">
-              <p id="section-7.1.16-1.1.1">Claim Name: sti<a href="#section-7.1.16-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.1.16-1.1">
+              <p id="section-8.1.16-1.1.1">Claim Name: sti<a href="#section-8.1.16-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.16-1.2">
-              <p id="section-7.1.16-1.2.1">Claim Description: Meta information for payment settlement, depending on settlement<a href="#section-7.1.16-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.16-1.2">
+              <p id="section-8.1.16-1.2.1">Claim Description: Meta information for payment settlement, depending on settlement<a href="#section-8.1.16-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.16-1.3">
-              <p id="section-7.1.16-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.1.16-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.16-1.3">
+              <p id="section-8.1.16-1.3.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.1.16-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.1.16-1.4">
-              <p id="section-7.1.16-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.1.16-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.1.16-1.4">
+              <p id="section-8.1.16-1.4.1">Reference: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.1.16-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -3206,204 +3347,204 @@ established by <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>.<
 </section>
 </div>
 <div id="media-types-registration">
-<section id="section-7.2">
+<section id="section-8.2">
         <h3 id="name-media-types-registration">
-<a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-media-types-registration" class="section-name selfRef">Media Types Registration</a>
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-media-types-registration" class="section-name selfRef">Media Types Registration</a>
         </h3>
-<p id="section-7.2-1">This section registers the following media types <span>[<a href="#RFC2046" class="cite xref">RFC2046</a>]</span>
+<p id="section-8.2-1">This section registers the following media types <span>[<a href="#RFC2046" class="cite xref">RFC2046</a>]</span>
 in the IANA "Media Types" registry <span>[<a href="#IANA.MediaTypes" class="cite xref">IANA.MediaTypes</a>]</span>
-in the manner described in <span>[<a href="#RFC6838" class="cite xref">RFC6838</a>]</span>.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+in the manner described in <span>[<a href="#RFC6838" class="cite xref">RFC6838</a>]</span>.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
 <div id="kya-jwt-media-type">
-<section id="section-7.2.1">
+<section id="section-8.2.1">
           <h4 id="name-application-kyajwt">
-<a href="#section-7.2.1" class="section-number selfRef">7.2.1. </a><a href="#name-application-kyajwt" class="section-name selfRef">application/kya+jwt</a>
+<a href="#section-8.2.1" class="section-number selfRef">8.2.1. </a><a href="#name-application-kyajwt" class="section-name selfRef">application/kya+jwt</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.2.1-1.1">
-              <p id="section-7.2.1-1.1.1">Type name: <code>application</code><a href="#section-7.2.1-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.2.1-1.1">
+              <p id="section-8.2.1-1.1.1">Type name: <code>application</code><a href="#section-8.2.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.2">
-              <p id="section-7.2.1-1.2.1">Subtype name: <code>kya+jwt</code><a href="#section-7.2.1-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.2">
+              <p id="section-8.2.1-1.2.1">Subtype name: <code>kya+jwt</code><a href="#section-8.2.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.3">
-              <p id="section-7.2.1-1.3.1">Required parameters: n/a<a href="#section-7.2.1-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.3">
+              <p id="section-8.2.1-1.3.1">Required parameters: n/a<a href="#section-8.2.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.4">
-              <p id="section-7.2.1-1.4.1">Optional parameters: n/a<a href="#section-7.2.1-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.4">
+              <p id="section-8.2.1-1.4.1">Optional parameters: n/a<a href="#section-8.2.1-1.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.5">
-              <p id="section-7.2.1-1.5.1">Encoding considerations: Uses JWS Compact Serialization as defined in <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span><a href="#section-7.2.1-1.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.5">
+              <p id="section-8.2.1-1.5.1">Encoding considerations: Uses JWS Compact Serialization as defined in <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span><a href="#section-8.2.1-1.5.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.6">
-              <p id="section-7.2.1-1.6.1">Security considerations: See Security Considerations in <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span><a href="#section-7.2.1-1.6.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.6">
+              <p id="section-8.2.1-1.6.1">Security considerations: See Security Considerations in <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span><a href="#section-8.2.1-1.6.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.7">
-              <p id="section-7.2.1-1.7.1">Interoperability considerations: n/a<a href="#section-7.2.1-1.7.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.7">
+              <p id="section-8.2.1-1.7.1">Interoperability considerations: n/a<a href="#section-8.2.1-1.7.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.8">
-              <p id="section-7.2.1-1.8.1">Published specification: <a href="#kya-token" class="auto internal xref">Section 3.4</a> of this specification<a href="#section-7.2.1-1.8.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.8">
+              <p id="section-8.2.1-1.8.1">Published specification: <a href="#kya-token" class="auto internal xref">Section 3.4</a> of this specification<a href="#section-8.2.1-1.8.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.9">
-              <p id="section-7.2.1-1.9.1">Applications that use this media type: Applications using Know Your Agent tokens<a href="#section-7.2.1-1.9.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.9">
+              <p id="section-8.2.1-1.9.1">Applications that use this media type: Applications using Know Your Agent tokens<a href="#section-8.2.1-1.9.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.10">
-              <p id="section-7.2.1-1.10.1">Additional information:<a href="#section-7.2.1-1.10.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.10">
+              <p id="section-8.2.1-1.10.1">Additional information:<a href="#section-8.2.1-1.10.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-7.2.1-1.10.2.1">
-                  <p id="section-7.2.1-1.10.2.1.1">Magic number(s): n/a<a href="#section-7.2.1-1.10.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.2.1-1.10.2.1">
+                  <p id="section-8.2.1-1.10.2.1.1">Magic number(s): n/a<a href="#section-8.2.1-1.10.2.1.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-7.2.1-1.10.2.2">
-                  <p id="section-7.2.1-1.10.2.2.1">File extension(s): n/a<a href="#section-7.2.1-1.10.2.2.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-8.2.1-1.10.2.2">
+                  <p id="section-8.2.1-1.10.2.2.1">File extension(s): n/a<a href="#section-8.2.1-1.10.2.2.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-7.2.1-1.10.2.3">
-                  <p id="section-7.2.1-1.10.2.3.1">Macintosh file type code(s): n/a<a href="#section-7.2.1-1.10.2.3.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-8.2.1-1.10.2.3">
+                  <p id="section-8.2.1-1.10.2.3.1">Macintosh file type code(s): n/a<a href="#section-8.2.1-1.10.2.3.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
 </li>
-            <li class="normal" id="section-7.2.1-1.11">
-              <p id="section-7.2.1-1.11.1">Person &amp; email address to contact for further information: TBD<a href="#section-7.2.1-1.11.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.11">
+              <p id="section-8.2.1-1.11.1">Person &amp; email address to contact for further information: TBD<a href="#section-8.2.1-1.11.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.12">
-              <p id="section-7.2.1-1.12.1">Intended usage: COMMON<a href="#section-7.2.1-1.12.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.12">
+              <p id="section-8.2.1-1.12.1">Intended usage: COMMON<a href="#section-8.2.1-1.12.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.13">
-              <p id="section-7.2.1-1.13.1">Restrictions on usage: none<a href="#section-7.2.1-1.13.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.13">
+              <p id="section-8.2.1-1.13.1">Restrictions on usage: none<a href="#section-8.2.1-1.13.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.14">
-              <p id="section-7.2.1-1.14.1">Author: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.2.1-1.14.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.14">
+              <p id="section-8.2.1-1.14.1">Author: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.2.1-1.14.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.1-1.15">
-              <p id="section-7.2.1-1.15.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.2.1-1.15.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.1-1.15">
+              <p id="section-8.2.1-1.15.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.2.1-1.15.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="pay-jwt-media-type">
-<section id="section-7.2.2">
+<section id="section-8.2.2">
           <h4 id="name-application-payjwt">
-<a href="#section-7.2.2" class="section-number selfRef">7.2.2. </a><a href="#name-application-payjwt" class="section-name selfRef">application/pay+jwt</a>
+<a href="#section-8.2.2" class="section-number selfRef">8.2.2. </a><a href="#name-application-payjwt" class="section-name selfRef">application/pay+jwt</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.2.2-1.1">
-              <p id="section-7.2.2-1.1.1">Type name: <code>application</code><a href="#section-7.2.2-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.2.2-1.1">
+              <p id="section-8.2.2-1.1.1">Type name: <code>application</code><a href="#section-8.2.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.2">
-              <p id="section-7.2.2-1.2.1">Subtype name: <code>pay+jwt</code><a href="#section-7.2.2-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.2">
+              <p id="section-8.2.2-1.2.1">Subtype name: <code>pay+jwt</code><a href="#section-8.2.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.3">
-              <p id="section-7.2.2-1.3.1">Required parameters: n/a<a href="#section-7.2.2-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.3">
+              <p id="section-8.2.2-1.3.1">Required parameters: n/a<a href="#section-8.2.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.4">
-              <p id="section-7.2.2-1.4.1">Optional parameters: n/a<a href="#section-7.2.2-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.4">
+              <p id="section-8.2.2-1.4.1">Optional parameters: n/a<a href="#section-8.2.2-1.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.5">
-              <p id="section-7.2.2-1.5.1">Encoding considerations: Uses JWS Compact Serialization as defined in <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span><a href="#section-7.2.2-1.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.5">
+              <p id="section-8.2.2-1.5.1">Encoding considerations: Uses JWS Compact Serialization as defined in <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span><a href="#section-8.2.2-1.5.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.6">
-              <p id="section-7.2.2-1.6.1">Security considerations: See Security Considerations in <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span><a href="#section-7.2.2-1.6.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.6">
+              <p id="section-8.2.2-1.6.1">Security considerations: See Security Considerations in <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span><a href="#section-8.2.2-1.6.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.7">
-              <p id="section-7.2.2-1.7.1">Interoperability considerations: n/a<a href="#section-7.2.2-1.7.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.7">
+              <p id="section-8.2.2-1.7.1">Interoperability considerations: n/a<a href="#section-8.2.2-1.7.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.8">
-              <p id="section-7.2.2-1.8.1">Published specification: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-7.2.2-1.8.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.8">
+              <p id="section-8.2.2-1.8.1">Published specification: <a href="#pay-token" class="auto internal xref">Section 3.5</a> of this specification<a href="#section-8.2.2-1.8.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.9">
-              <p id="section-7.2.2-1.9.1">Applications that use this media type: Applications using Pay tokens<a href="#section-7.2.2-1.9.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.9">
+              <p id="section-8.2.2-1.9.1">Applications that use this media type: Applications using Pay tokens<a href="#section-8.2.2-1.9.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.10">
-              <p id="section-7.2.2-1.10.1">Additional information:<a href="#section-7.2.2-1.10.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.10">
+              <p id="section-8.2.2-1.10.1">Additional information:<a href="#section-8.2.2-1.10.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-7.2.2-1.10.2.1">
-                  <p id="section-7.2.2-1.10.2.1.1">Magic number(s): n/a<a href="#section-7.2.2-1.10.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.2.2-1.10.2.1">
+                  <p id="section-8.2.2-1.10.2.1.1">Magic number(s): n/a<a href="#section-8.2.2-1.10.2.1.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-7.2.2-1.10.2.2">
-                  <p id="section-7.2.2-1.10.2.2.1">File extension(s): n/a<a href="#section-7.2.2-1.10.2.2.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-8.2.2-1.10.2.2">
+                  <p id="section-8.2.2-1.10.2.2.1">File extension(s): n/a<a href="#section-8.2.2-1.10.2.2.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-7.2.2-1.10.2.3">
-                  <p id="section-7.2.2-1.10.2.3.1">Macintosh file type code(s): n/a<a href="#section-7.2.2-1.10.2.3.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-8.2.2-1.10.2.3">
+                  <p id="section-8.2.2-1.10.2.3.1">Macintosh file type code(s): n/a<a href="#section-8.2.2-1.10.2.3.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
 </li>
-            <li class="normal" id="section-7.2.2-1.11">
-              <p id="section-7.2.2-1.11.1">Person &amp; email address to contact for further information: TBD<a href="#section-7.2.2-1.11.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.11">
+              <p id="section-8.2.2-1.11.1">Person &amp; email address to contact for further information: TBD<a href="#section-8.2.2-1.11.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.12">
-              <p id="section-7.2.2-1.12.1">Intended usage: COMMON<a href="#section-7.2.2-1.12.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.12">
+              <p id="section-8.2.2-1.12.1">Intended usage: COMMON<a href="#section-8.2.2-1.12.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.13">
-              <p id="section-7.2.2-1.13.1">Restrictions on usage: none<a href="#section-7.2.2-1.13.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.13">
+              <p id="section-8.2.2-1.13.1">Restrictions on usage: none<a href="#section-8.2.2-1.13.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.14">
-              <p id="section-7.2.2-1.14.1">Author: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.2.2-1.14.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.14">
+              <p id="section-8.2.2-1.14.1">Author: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.2.2-1.14.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.2-1.15">
-              <p id="section-7.2.2-1.15.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.2.2-1.15.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.2-1.15">
+              <p id="section-8.2.2-1.15.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.2.2-1.15.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="kya-pay-jwt-media-type">
-<section id="section-7.2.3">
+<section id="section-8.2.3">
           <h4 id="name-application-kya-payjwt">
-<a href="#section-7.2.3" class="section-number selfRef">7.2.3. </a><a href="#name-application-kya-payjwt" class="section-name selfRef">application/kya-pay+jwt</a>
+<a href="#section-8.2.3" class="section-number selfRef">8.2.3. </a><a href="#name-application-kya-payjwt" class="section-name selfRef">application/kya-pay+jwt</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-7.2.3-1.1">
-              <p id="section-7.2.3-1.1.1">Type name: <code>application</code><a href="#section-7.2.3-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.2.3-1.1">
+              <p id="section-8.2.3-1.1.1">Type name: <code>application</code><a href="#section-8.2.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.2">
-              <p id="section-7.2.3-1.2.1">Subtype name: <code>kya-pay+jwt</code><a href="#section-7.2.3-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.2">
+              <p id="section-8.2.3-1.2.1">Subtype name: <code>kya-pay+jwt</code><a href="#section-8.2.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.3">
-              <p id="section-7.2.3-1.3.1">Required parameters: n/a<a href="#section-7.2.3-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.3">
+              <p id="section-8.2.3-1.3.1">Required parameters: n/a<a href="#section-8.2.3-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.4">
-              <p id="section-7.2.3-1.4.1">Optional parameters: n/a<a href="#section-7.2.3-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.4">
+              <p id="section-8.2.3-1.4.1">Optional parameters: n/a<a href="#section-8.2.3-1.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.5">
-              <p id="section-7.2.3-1.5.1">Encoding considerations: Uses JWS Compact Serialization as defined in <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span><a href="#section-7.2.3-1.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.5">
+              <p id="section-8.2.3-1.5.1">Encoding considerations: Uses JWS Compact Serialization as defined in <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span><a href="#section-8.2.3-1.5.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.6">
-              <p id="section-7.2.3-1.6.1">Security considerations: See Security Considerations in <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span><a href="#section-7.2.3-1.6.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.6">
+              <p id="section-8.2.3-1.6.1">Security considerations: See Security Considerations in <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span><a href="#section-8.2.3-1.6.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.7">
-              <p id="section-7.2.3-1.7.1">Interoperability considerations: n/a<a href="#section-7.2.3-1.7.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.7">
+              <p id="section-8.2.3-1.7.1">Interoperability considerations: n/a<a href="#section-8.2.3-1.7.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.8">
-              <p id="section-7.2.3-1.8.1">Published specification: <a href="#kya-pay-token" class="auto internal xref">Section 3.6</a> of this specification<a href="#section-7.2.3-1.8.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.8">
+              <p id="section-8.2.3-1.8.1">Published specification: <a href="#kya-pay-token" class="auto internal xref">Section 3.6</a> of this specification<a href="#section-8.2.3-1.8.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.9">
-              <p id="section-7.2.3-1.9.1">Applications that use this media type: Applications using KYA-Pay tokens<a href="#section-7.2.3-1.9.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.9">
+              <p id="section-8.2.3-1.9.1">Applications that use this media type: Applications using KYA-Pay tokens<a href="#section-8.2.3-1.9.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.10">
-              <p id="section-7.2.3-1.10.1">Additional information:<a href="#section-7.2.3-1.10.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.10">
+              <p id="section-8.2.3-1.10.1">Additional information:<a href="#section-8.2.3-1.10.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-7.2.3-1.10.2.1">
-                  <p id="section-7.2.3-1.10.2.1.1">Magic number(s): n/a<a href="#section-7.2.3-1.10.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.2.3-1.10.2.1">
+                  <p id="section-8.2.3-1.10.2.1.1">Magic number(s): n/a<a href="#section-8.2.3-1.10.2.1.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-7.2.3-1.10.2.2">
-                  <p id="section-7.2.3-1.10.2.2.1">File extension(s): n/a<a href="#section-7.2.3-1.10.2.2.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-8.2.3-1.10.2.2">
+                  <p id="section-8.2.3-1.10.2.2.1">File extension(s): n/a<a href="#section-8.2.3-1.10.2.2.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-7.2.3-1.10.2.3">
-                  <p id="section-7.2.3-1.10.2.3.1">Macintosh file type code(s): n/a<a href="#section-7.2.3-1.10.2.3.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-8.2.3-1.10.2.3">
+                  <p id="section-8.2.3-1.10.2.3.1">Macintosh file type code(s): n/a<a href="#section-8.2.3-1.10.2.3.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
 </li>
-            <li class="normal" id="section-7.2.3-1.11">
-              <p id="section-7.2.3-1.11.1">Person &amp; email address to contact for further information: TBD<a href="#section-7.2.3-1.11.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.11">
+              <p id="section-8.2.3-1.11.1">Person &amp; email address to contact for further information: TBD<a href="#section-8.2.3-1.11.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.12">
-              <p id="section-7.2.3-1.12.1">Intended usage: COMMON<a href="#section-7.2.3-1.12.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.12">
+              <p id="section-8.2.3-1.12.1">Intended usage: COMMON<a href="#section-8.2.3-1.12.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.13">
-              <p id="section-7.2.3-1.13.1">Restrictions on usage: none<a href="#section-7.2.3-1.13.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.13">
+              <p id="section-8.2.3-1.13.1">Restrictions on usage: none<a href="#section-8.2.3-1.13.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.14">
-              <p id="section-7.2.3-1.14.1">Author: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.2.3-1.14.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.14">
+              <p id="section-8.2.3-1.14.1">Author: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.2.3-1.14.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-7.2.3-1.15">
-              <p id="section-7.2.3-1.15.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.2.3-1.15.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-8.2.3-1.15">
+              <p id="section-8.2.3-1.15.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.2.3-1.15.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -3411,28 +3552,28 @@ in the manner described in <span>[<a href="#RFC6838" class="cite xref">RFC6838</
 </section>
 </div>
 <div id="well-known-registration">
-<section id="section-7.3">
+<section id="section-8.3">
         <h3 id="name-well-known-uri-registration">
-<a href="#section-7.3" class="section-number selfRef">7.3. </a><a href="#name-well-known-uri-registration" class="section-name selfRef">Well-Known URI Registration</a>
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-well-known-uri-registration" class="section-name selfRef">Well-Known URI Registration</a>
         </h3>
-<p id="section-7.3-1">This specification registers the following URI suffix in the IANA
-"Well-Known URIs" registry <span>[<a href="#IANA.WellKnownURIs" class="cite xref">IANA.WellKnownURIs</a>]</span> established by <span>[<a href="#RFC8615" class="cite xref">RFC8615</a>]</span>.<a href="#section-7.3-1" class="pilcrow">¶</a></p>
+<p id="section-8.3-1">This specification registers the following URI suffix in the IANA
+"Well-Known URIs" registry <span>[<a href="#IANA.WellKnownURIs" class="cite xref">IANA.WellKnownURIs</a>]</span> established by <span>[<a href="#RFC8615" class="cite xref">RFC8615</a>]</span>.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-7.3-2.1">
-            <p id="section-7.3-2.1.1">URI Suffix: jwks.json<a href="#section-7.3-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-8.3-2.1">
+            <p id="section-8.3-2.1.1">URI Suffix: jwks.json<a href="#section-8.3-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-7.3-2.2">
-            <p id="section-7.3-2.2.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-7.3-2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-8.3-2.2">
+            <p id="section-8.3-2.2.1">Change Controller: Michael B. Jones - michael_b_jones@hotmail.com<a href="#section-8.3-2.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-7.3-2.3">
-            <p id="section-7.3-2.3.1">Specification Document: <a href="#key-discovery" class="auto internal xref">Section 3.2</a> of this specification<a href="#section-7.3-2.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-8.3-2.3">
+            <p id="section-8.3-2.3.1">Specification Document: <a href="#key-discovery" class="auto internal xref">Section 3.2</a> of this specification<a href="#section-8.3-2.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-7.3-2.4">
-            <p id="section-7.3-2.4.1">Status: permanent<a href="#section-7.3-2.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-8.3-2.4">
+            <p id="section-8.3-2.4.1">Status: permanent<a href="#section-8.3-2.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-7.3-2.5">
-            <p id="section-7.3-2.5.1">Related Information: The resource is a JWK Set <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> containing the
-keys with which the origin signs KYAPay tokens.<a href="#section-7.3-2.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-8.3-2.5">
+            <p id="section-8.3-2.5.1">Related Information: The resource is a JWK Set <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> containing the
+keys with which the origin signs KYAPay tokens.<a href="#section-8.3-2.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -3440,16 +3581,32 @@ keys with which the origin signs KYAPay tokens.<a href="#section-7.3-2.5.1" clas
 </section>
 </div>
 <div id="sec-combined-references">
-<section id="section-8">
+<section id="section-9">
       <h2 id="name-references">
-<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
 <div id="sec-normative-references">
-<section id="section-8.1">
+<section id="section-9.1">
         <h3 id="name-normative-references">
-<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="I-D.skyfire-oauth-aml-methods">[I-D.skyfire-oauth-aml-methods]</dt>
+        <dd>
+<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, and <span class="refAuthor">N. Ali</span>, <span class="refTitle">"Anti-Money Laundering Methods Values"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-aml-methods-01</span>, <time datetime="2026-10-01" class="refDate">1 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-aml-methods-01">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-aml-methods-01</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.skyfire-oauth-amr-values">[I-D.skyfire-oauth-amr-values]</dt>
+        <dd>
+<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, <span class="refAuthor">Ali, N.</span>, and <span class="refAuthor">Srinivasa</span>, <span class="refTitle">"Additional Authentication Method Reference Values"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-amr-values-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-amr-values-03">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-amr-values-03</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.skyfire-oauth-id-verification">[I-D.skyfire-oauth-id-verification]</dt>
+        <dd>
+<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, <span class="refAuthor">Ali, N.</span>, and <span class="refAuthor">Srinivasa</span>, <span class="refTitle">"Identity Verification Methods Values"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-id-verification-04</span>, <time datetime="2026-11-15" class="refDate">15 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-id-verification-04">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-id-verification-04</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="OpenID.Core">[OpenID.Core]</dt>
+        <dd>
+<span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Jones, M. B.</span>, <span class="refAuthor">Medeiros, B. de.</span>, and <span class="refAuthor">C. Mortimore</span>, <span class="refTitle">"OpenID Connect Core 1.0 incorporating errata set 2"</span>, <time datetime="2023-12-15" class="refDate">15 December 2023</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
@@ -3494,6 +3651,10 @@ keys with which the origin signs KYAPay tokens.<a href="#section-7.3-2.5.1" clas
         <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC8176">[RFC8176]</dt>
+        <dd>
+<span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Hunt, P.</span>, and <span class="refAuthor">A. Nadalin</span>, <span class="refTitle">"Authentication Method Reference Values"</span>, <span class="seriesInfo">RFC 8176</span>, <span class="seriesInfo">DOI 10.17487/RFC8176</span>, <time datetime="2017-06" class="refDate">June 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8176">https://www.rfc-editor.org/rfc/rfc8176</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8615">[RFC8615]</dt>
         <dd>
 <span class="refAuthor">Nottingham, M.</span>, <span class="refTitle">"Well-Known Uniform Resource Identifiers (URIs)"</span>, <span class="seriesInfo">RFC 8615</span>, <span class="seriesInfo">DOI 10.17487/RFC8615</span>, <time datetime="2019-05" class="refDate">May 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8615">https://www.rfc-editor.org/rfc/rfc8615</a>&gt;</span>. </dd>
@@ -3510,34 +3671,22 @@ keys with which the origin signs KYAPay tokens.<a href="#section-7.3-2.5.1" clas
 </section>
 </div>
 <div id="sec-informative-references">
-<section id="section-8.2">
+<section id="section-9.2">
         <h3 id="name-informative-references">
-<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
 <dt id="EMVCo-PT">[EMVCo-PT]</dt>
         <dd>
 <span class="refAuthor">EMVCo</span>, <span class="refTitle">"EMV Payment Tokenisation Specification - Technical Framework"</span>, <span class="seriesInfo">Version 2.4</span>, <time datetime="2026-07-09" class="refDate">9 July 2026</time>, <span>&lt;<a href="https://www.emvco.com/emv-technologies/payment-tokenisation/">https://www.emvco.com/emv-technologies/payment-tokenisation/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="I-D.skyfire-oauth-aml-methods">[I-D.skyfire-oauth-aml-methods]</dt>
-        <dd>
-<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, and <span class="refAuthor">N. Ali</span>, <span class="refTitle">"Anti-Money Laundering Methods Values"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-aml-methods-01</span>, <time datetime="2026-10-01" class="refDate">1 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-aml-methods-01">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-aml-methods-01</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.skyfire-oauth-amr-values">[I-D.skyfire-oauth-amr-values]</dt>
-        <dd>
-<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, <span class="refAuthor">Ali, N.</span>, and <span class="refAuthor">Srinivasa</span>, <span class="refTitle">"Additional Authentication Method Reference Values"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-amr-values-02</span>, <time datetime="2026-10-01" class="refDate">1 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-amr-values-02">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-amr-values-02</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.skyfire-oauth-id-verification">[I-D.skyfire-oauth-id-verification]</dt>
-        <dd>
-<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, <span class="refAuthor">Ali, N.</span>, and <span class="refAuthor">Srinivasa</span>, <span class="refTitle">"Identity Verification Methods Values"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-id-verification-02</span>, <time datetime="2026-10-01" class="refDate">1 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-id-verification-02">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-id-verification-02</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="I-D.skyfire-oauth-kyapay-token-exchange">[I-D.skyfire-oauth-kyapay-token-exchange]</dt>
         <dd>
-<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, <span class="refAuthor">Hingnikar, A.</span>, and <span class="refAuthor">J. Hickman</span>, <span class="refTitle">"KYAPay Token Exchange"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-kyapay-token-exchange-01</span>, <time datetime="2026-07-19" class="refDate">19 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token-exchange-01">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token-exchange-01</a>&gt;</span>. </dd>
+<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, <span class="refAuthor">Hingnikar, A.</span>, and <span class="refAuthor">J. Hickman</span>, <span class="refTitle">"KYAPay Token Exchange"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-kyapay-token-exchange-03</span>, <time datetime="2026-11-15" class="refDate">15 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token-exchange-03">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token-exchange-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.skyfire-oauth-using-kyapay-tokens">[I-D.skyfire-oauth-using-kyapay-tokens]</dt>
         <dd>
-<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, and <span class="refAuthor">Srinivasa</span>, <span class="refTitle">"Using KYAPay Tokens"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-using-kyapay-tokens-01</span>, <time datetime="2026-10-01" class="refDate">1 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-using-kyapay-tokens-01">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-using-kyapay-tokens-01</a>&gt;</span>. </dd>
+<span class="refAuthor">Agarwal, A.</span>, <span class="refAuthor">Jones, M. B.</span>, and <span class="refAuthor">Srinivasa</span>, <span class="refTitle">"Using KYAPay Tokens"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-skyfire-oauth-using-kyapay-tokens-03</span>, <time datetime="2026-11-15" class="refDate">15 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-using-kyapay-tokens-03">https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-using-kyapay-tokens-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="IANA.JWT.Claims">[IANA.JWT.Claims]</dt>
         <dd>
@@ -3566,6 +3715,10 @@ keys with which the origin signs KYAPay tokens.<a href="#section-7.3-2.5.1" clas
 <dt id="RFC6838">[RFC6838]</dt>
         <dd>
 <span class="refAuthor">Freed, N.</span>, <span class="refAuthor">Klensin, J.</span>, and <span class="refAuthor">T. Hansen</span>, <span class="refTitle">"Media Type Specifications and Registration Procedures"</span>, <span class="seriesInfo">BCP 13</span>, <span class="seriesInfo">RFC 6838</span>, <span class="seriesInfo">DOI 10.17487/RFC6838</span>, <time datetime="2013-01" class="refDate">January 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6838">https://www.rfc-editor.org/rfc/rfc6838</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7942">[RFC7942]</dt>
+        <dd>
+<span class="refAuthor">Sheffer, Y.</span> and <span class="refAuthor">A. Farrel</span>, <span class="refTitle">"Improving Awareness of Running Code: The Implementation Status Section"</span>, <span class="seriesInfo">BCP 205</span>, <span class="seriesInfo">RFC 7942</span>, <span class="seriesInfo">DOI 10.17487/RFC7942</span>, <time datetime="2016-07" class="refDate">July 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7942">https://www.rfc-editor.org/rfc/rfc7942</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8446">[RFC8446]</dt>
         <dd>
@@ -3609,235 +3762,293 @@ keys with which the origin signs KYAPay tokens.<a href="#section-7.3-2.5.1" clas
       </ul>
 </section>
 </div>
-<div id="acknowledgments">
+<div id="implementation-status">
 <section id="appendix-B">
+      <h2 id="name-implementation-status">
+<a href="#name-implementation-status" class="section-name selfRef">Implementation Status</a>
+      </h2>
+<p id="appendix-B-1">[[ to be removed by the RFC Editor before publication as an RFC ]]<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-B-2">This section records known implementations, as described in <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>.
+Early production deployments of KYAPay tokens are described at https://kyapay.org.<a href="#appendix-B-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-C">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-B-1">We would like to thank
+<p id="appendix-C-1">We would like to thank
 Bhasker Allam,
-Jean Diaconu
-and
+Ludovic Dépinoy,
+Jean Diaconu,
 Carlos Martínez
-for their contributions to the specification.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+and
+Rob Zagarella
+for their contributions to the specification.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="document-history">
-<section id="appendix-C">
+<section id="appendix-D">
       <h2 id="name-document-history">
 <a href="#name-document-history" class="section-name selfRef">Document History</a>
       </h2>
-<p id="appendix-C-1">[[ to be removed by the RFC Editor before publication as an RFC ]]<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<p id="appendix-C-2">-03<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<p id="appendix-D-1">[[ to be removed by the RFC Editor before publication as an RFC ]]<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<p id="appendix-D-2">-04<a href="#appendix-D-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-C-3.1">
-          <p id="appendix-C-3.1.1">Stated that the subject identifies the combination of identities the issuer
+<li class="normal" id="appendix-D-3.1">
+          <p id="appendix-D-3.1.1">Added an Issuer Records section: the verification, authorization and issuance
+records an issuer keeps, how a token is resolved to them, and why retention
+periods and disclosure are left to applicable law.<a href="#appendix-D-3.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-3.2">
+          <p id="appendix-D-3.2.1">Required <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> to differ at each other Target rather
+than at each other Target service, leaving to the issuer whether the
+services of one Target share a value.<a href="#appendix-D-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-3.3">
+          <p id="appendix-D-3.3.1">Marked the <code>apd</code> claim <span class="bcp14">REQUIRED</span> in the KYA Token claim list and in the description of <code>sub</code>, matching the <code>apd</code> section.<a href="#appendix-D-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-3.4">
+          <p id="appendix-D-3.4.1">Allowed retaining tokens where needed for audit, dispute resolution, or legal retention obligations.<a href="#appendix-D-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-3.5">
+          <p id="appendix-D-3.5.1">Stated that the <code>aid</code> claim identifies the agent, not the human principal,
+and that claims about the human principal are carried in <code>hid</code>.<a href="#appendix-D-3.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-3.6">
+          <p id="appendix-D-3.6.1">Added the optional <code>auth_time</code> sub-claim to the <code>hid</code> claim: when the human
+principal authenticated, kept when a token is issued on the basis of an
+earlier authentication.<a href="#appendix-D-3.6.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-D-4">-03<a href="#appendix-D-4" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D-5.1">
+          <p id="appendix-D-5.1.1">Added the optional <code>ivm</code>, <code>amr</code>, and <code>aml</code> sub-claims to the <code>hid</code> claim, and the optional <code>ivm</code> and <code>aml</code> sub-claims to the <code>apd</code> claim.<a href="#appendix-D-5.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-5.2">
+          <p id="appendix-D-5.2.1">Stated that the subject identifies the combination of identities the issuer
 has verified for the initiator, that it is stable while those identities are
 unchanged, and that a change to any of them gives a new subject. The
 identities are carried as claims in KYA and KYA-PAY tokens and not in PAY
-tokens, but the subject identifies the same combination in all three.<a href="#appendix-C-3.1.1" class="pilcrow">¶</a></p>
+tokens, but the subject identifies the same combination in all three.<a href="#appendix-D-5.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.2">
-          <p id="appendix-C-3.2.1">Stated in the Privacy Considerations that <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> are
+        <li class="normal" id="appendix-D-5.3">
+          <p id="appendix-D-5.3.1">Stated in the Privacy Considerations that <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> are
 specific to one Target service, and that directly identifying sub-claims are
 disclosed only when a Target requires them and the principal has authorized
-it.<a href="#appendix-C-3.2.1" class="pilcrow">¶</a></p>
+it.<a href="#appendix-D-5.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.3">
-          <p id="appendix-C-3.3.1">Removed the qualifier on <code>hid</code>, which read as though the claim were required
-only for some use cases.<a href="#appendix-C-3.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.4">
+          <p id="appendix-D-5.4.1">Removed the qualifier on <code>hid</code>, which read as though the claim were required
+only for some use cases.<a href="#appendix-D-5.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.4">
-          <p id="appendix-C-3.4.1">Stated that a Payment Token Issuer verifies the Initiator, which the role
-definition had left to the KYA Token Issuer alone.<a href="#appendix-C-3.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.5">
+          <p id="appendix-D-5.5.1">Stated that a Payment Token Issuer verifies the Initiator, which the role
+definition had left to the KYA Token Issuer alone.<a href="#appendix-D-5.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.5">
-          <p id="appendix-C-3.5.1">Stated that a <code>verified</code> claim is only ever <code>true</code>, and corrected a KYA-PAY
+        <li class="normal" id="appendix-D-5.6">
+          <p id="appendix-D-5.6.1">Stated that a <code>verified</code> claim is only ever <code>true</code>, and corrected a KYA-PAY
 example that asserted <code>false</code>. This is a compatibility change: the previous
 definition admitted <code>false</code>, so a token carrying that value conformed to -02
 and does not conform here. Recipient behaviour on receiving <code>false</code> is
-specified alongside each claim.<a href="#appendix-C-3.5.1" class="pilcrow">¶</a></p>
+specified alongside each claim.<a href="#appendix-D-5.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.6">
-          <p id="appendix-C-3.6.1">Required a recipient correlating a PAY token with a KYA token to check that
-both carry the same <code>iss</code> and <code>sub</code>.<a href="#appendix-C-3.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.7">
+          <p id="appendix-D-5.7.1">Required a recipient correlating a PAY token with a KYA token to check that
+both carry the same <code>iss</code> and <code>sub</code>.<a href="#appendix-D-5.7.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.7">
-          <p id="appendix-C-3.7.1">Made <code>sub</code> pairwise: a different value at each Target service, stable at
-that service.<a href="#appendix-C-3.7.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.8">
+          <p id="appendix-D-5.8.1">Made <code>sub</code> pairwise: a different value at each Target service, stable at
+that service.<a href="#appendix-D-5.8.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.8">
-          <p id="appendix-C-3.8.1">Stated that an agent name is unique within an agent platform at a given
-issuer.<a href="#appendix-C-3.8.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.9">
+          <p id="appendix-D-5.9.1">Stated that an agent name is unique within an agent platform at a given
+issuer.<a href="#appendix-D-5.9.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.9">
-          <p id="appendix-C-3.9.1">Added Identity Binding to the Security Considerations.<a href="#appendix-C-3.9.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.10">
+          <p id="appendix-D-5.10.1">Added Identity Binding to the Security Considerations.<a href="#appendix-D-5.10.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.10">
-          <p id="appendix-C-3.10.1">Corrected the example comments on <code>sub</code>, which described the subject as an
-agent account identifier.<a href="#appendix-C-3.10.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.11">
+          <p id="appendix-D-5.11.1">Corrected the example comments on <code>sub</code>, which described the subject as an
+agent account identifier.<a href="#appendix-D-5.11.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.11">
-          <p id="appendix-C-3.11.1">Added "id" as a required sub-claim within "aid".<a href="#appendix-C-3.11.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.12">
+          <p id="appendix-D-5.12.1">Added "id" as a required sub-claim within "aid".<a href="#appendix-D-5.12.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.12">
-          <p id="appendix-C-3.12.1">Made the "apd" claim <span class="bcp14">REQUIRED</span> in KYA and KYAPay tokens.<a href="#appendix-C-3.12.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.13">
+          <p id="appendix-D-5.13.1">Made the "apd" claim <span class="bcp14">REQUIRED</span> in KYA and KYAPay tokens.<a href="#appendix-D-5.13.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.13">
-          <p id="appendix-C-3.13.1">Added a Token Size section: no maximum token size, aggregate size guidance for issuers that fits the minimum recipients are required to accept, and a preference for one KYA-PAY token over separate KYA and PAY tokens.<a href="#appendix-C-3.13.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.14">
+          <p id="appendix-D-5.14.1">Added a Token Size section: no maximum token size, aggregate size guidance for issuers that fits the minimum recipients are required to accept, and a preference for one KYA-PAY token over separate KYA and PAY tokens.<a href="#appendix-D-5.14.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.14">
-          <p id="appendix-C-3.14.1">Stated that <code>jti</code> identifies the token, not the request, so a repeated <code>jti</code>
-is not by itself evidence of replay.<a href="#appendix-C-3.14.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.15">
+          <p id="appendix-D-5.15.1">Stated that <code>jti</code> identifies the token, not the request, so a repeated <code>jti</code>
+is not by itself evidence of replay.<a href="#appendix-D-5.15.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.15">
-          <p id="appendix-C-3.15.1">Made <code>creation_ip</code> <span class="bcp14">OPTIONAL</span> and described its use.<a href="#appendix-C-3.15.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.16">
+          <p id="appendix-D-5.16.1">Made <code>creation_ip</code> <span class="bcp14">OPTIONAL</span> and described its use.<a href="#appendix-D-5.16.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.16">
-          <p id="appendix-C-3.16.1">Replaced the example IP addresses with documentation addresses.<a href="#appendix-C-3.16.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.17">
+          <p id="appendix-D-5.17.1">Replaced the example IP addresses with documentation addresses.<a href="#appendix-D-5.17.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.17">
-          <p id="appendix-C-3.17.1">Required a recipient to confirm that it trusts the issuer before retrieving
-key material, and moved the issuer check ahead of signature verification.<a href="#appendix-C-3.17.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.18">
+          <p id="appendix-D-5.18.1">Required a recipient to confirm that it trusts the issuer before retrieving
+key material, and moved the issuer check ahead of signature verification.<a href="#appendix-D-5.18.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.18">
-          <p id="appendix-C-3.18.1">Added traces to the logging prohibition, and pointed to the Using document for
-tokens that reach a language model's context.<a href="#appendix-C-3.18.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.19">
+          <p id="appendix-D-5.19.1">Added traces to the logging prohibition, and pointed to the Using document for
+tokens that reach a language model's context.<a href="#appendix-D-5.19.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.19">
-          <p id="appendix-C-3.19.1">Allowed further identifiers for the human principal in <code>hid</code>, only where the
-issuer has verified that the principal controls them.<a href="#appendix-C-3.19.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.20">
+          <p id="appendix-D-5.20.1">Allowed further identifiers for the human principal in <code>hid</code>, only where the
+issuer has verified that the principal controls them.<a href="#appendix-D-5.20.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.20">
-          <p id="appendix-C-3.20.1">Prohibited Account Data in tokens of every type, described card credentials as
-EMV Payment Tokens, and cited PCI SSC FAQ 1326 for their PCI DSS scope.<a href="#appendix-C-3.20.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.21">
+          <p id="appendix-D-5.21.1">Prohibited Account Data in tokens of every type, described card credentials as
+EMV Payment Tokens, and cited PCI SSC FAQ 1326 for their PCI DSS scope.<a href="#appendix-D-5.21.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.21">
-          <p id="appendix-C-3.21.1">Replaced the example payment credential values with values that cannot be
-mistaken for real ones.<a href="#appendix-C-3.21.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-5.22">
+          <p id="appendix-D-5.22.1">Replaced the example payment credential values with values that cannot be
+mistaken for real ones.<a href="#appendix-D-5.22.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.22">
-          <p id="appendix-C-3.22.1">Added an Identifying the Target section relating <code>aud</code>, <code>tsi</code> and <code>tdm</code>, made
+        <li class="normal" id="appendix-D-5.23">
+          <p id="appendix-D-5.23.1">Added an Identifying the Target section relating <code>aud</code>, <code>tsi</code> and <code>tdm</code>, made
 <code>tsi</code> <span class="bcp14">REQUIRED</span> and <code>tdm</code> <span class="bcp14">REQUIRED</span> where the Target is identified by a domain
 name, defined the form of <code>tdm</code>, and let a recipient that has not onboarded to
-the issuer validate the audience using <code>tdm</code>.<a href="#appendix-C-3.22.1" class="pilcrow">¶</a></p>
+the issuer validate the audience using <code>tdm</code>.<a href="#appendix-D-5.23.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.23">
-          <p id="appendix-C-3.23.1">Added <code>hid.id</code>, a pseudonymous identifier for the human principal, specific
+        <li class="normal" id="appendix-D-5.24">
+          <p id="appendix-D-5.24.1">Added <code>hid.id</code>, a pseudonymous identifier for the human principal, specific
 to one agent platform and one Target service, and made <code>aid.id</code> specific to
-one Target service.<a href="#appendix-C-3.23.1" class="pilcrow">¶</a></p>
+one Target service.<a href="#appendix-D-5.24.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-3.24">
-          <p id="appendix-C-3.24.1">Made <code>email</code> <span class="bcp14">OPTIONAL</span>, and included <code>email</code>, <code>phone_number</code>,
+        <li class="normal" id="appendix-D-5.25">
+          <p id="appendix-D-5.25.1">Made <code>email</code> <span class="bcp14">OPTIONAL</span>, and included <code>email</code>, <code>phone_number</code>,
 <code>organization_name</code>, <code>verification_id</code> and the name sub-claims only when a
 Target requires them for the action at hand and the principal has authorized
-their disclosure.<a href="#appendix-C-3.24.1" class="pilcrow">¶</a></p>
+their disclosure.<a href="#appendix-D-5.25.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-5.26">
+          <p id="appendix-D-5.26.1">Required recipients to support <code>ES256</code> and to accept it from trusted issuers
+that publish an <code>ES256</code> key, and issuers to use it or an algorithm every
+recipient of the token accepts; limited the accepted algorithms to those the
+recipient's configuration allows and the issuer's JWK Set has keys for; and
+rejected <code>none</code> and symmetric algorithms.<a href="#appendix-D-5.26.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-5.27">
+          <p id="appendix-D-5.27.1">Required a recipient to determine the <code>typ</code> values it accepts before
+validating a token, set aside a token of a defined type it does not accept,
+and reject a token whose <code>typ</code> is missing or not a defined type.<a href="#appendix-D-5.27.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-5.28">
+          <p id="appendix-D-5.28.1">Changed "<span class="bcp14">SHOULD</span> follow" BCP 225 to "<span class="bcp14">MUST</span> follow".<a href="#appendix-D-5.28.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-C-4">-02<a href="#appendix-C-4" class="pilcrow">¶</a></p>
+<p id="appendix-D-6">-02<a href="#appendix-D-6" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-C-5.1">
-          <p id="appendix-C-5.1.1">Corrected the <code>sti</code> sub-claim names in the PAY and KYA-PAY examples to match
+<li class="normal" id="appendix-D-7.1">
+          <p id="appendix-D-7.1.1">Corrected the <code>sti</code> sub-claim names in the PAY and KYA-PAY examples to match
 the normative names in the Settlement Information section (<code>payment_token</code>,
 <code>token_expiration_month</code>, <code>token_expiration_year</code>, <code>token_security_code</code>).
-The examples had retained the pre-rename camelCase forms.<a href="#appendix-C-5.1.1" class="pilcrow">¶</a></p>
+The examples had retained the pre-rename camelCase forms.<a href="#appendix-D-7.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.2">
-          <p id="appendix-C-5.2.1">Clarified that the card settlement instrument is a network-issued agentic
+        <li class="normal" id="appendix-D-7.2">
+          <p id="appendix-D-7.2.1">Clarified that the card settlement instrument is a network-issued agentic
 payment credential and that <code>token_security_code</code> carries a single-use token
-cryptogram, not a static CVV.<a href="#appendix-C-5.2.1" class="pilcrow">¶</a></p>
+cryptogram, not a static CVV.<a href="#appendix-D-7.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.3">
-          <p id="appendix-C-5.3.1">Made the <code>aid</code> and <code>sti</code> claims <span class="bcp14">REQUIRED</span>, and marked the <code>sti</code> sub-claim
-requirement levels individually.<a href="#appendix-C-5.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.3">
+          <p id="appendix-D-7.3.1">Made the <code>aid</code> and <code>sti</code> claims <span class="bcp14">REQUIRED</span>, and marked the <code>sti</code> sub-claim
+requirement levels individually.<a href="#appendix-D-7.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.4">
-          <p id="appendix-C-5.4.1">Added the <code>cnf</code> (confirmation) claim, binding a token to a key held by the
-agent, and described the resulting sender-constrained semantics.<a href="#appendix-C-5.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.4">
+          <p id="appendix-D-7.4.1">Added the <code>cnf</code> (confirmation) claim, binding a token to a key held by the
+agent, and described the resulting sender-constrained semantics.<a href="#appendix-D-7.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.5">
-          <p id="appendix-C-5.5.1">Added a Scope of Card Settlement section prohibiting Primary Account Numbers
-and static card verification values.<a href="#appendix-C-5.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.5">
+          <p id="appendix-D-7.5.1">Added a Scope of Card Settlement section prohibiting Primary Account Numbers
+and static card verification values.<a href="#appendix-D-7.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.6">
-          <p id="appendix-C-5.6.1">Expanded Security Considerations to cover confidentiality of token contents,
+        <li class="normal" id="appendix-D-7.6">
+          <p id="appendix-D-7.6.1">Expanded Security Considerations to cover confidentiality of token contents,
 settlement credential handling, token lifetime, and bearer versus
-sender-constrained semantics.<a href="#appendix-C-5.6.1" class="pilcrow">¶</a></p>
+sender-constrained semantics.<a href="#appendix-D-7.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.7">
-          <p id="appendix-C-5.7.1">Tightened JWT header validation: an <code>alg</code> value of <code>none</code> and algorithm
-substitution are rejected.<a href="#appendix-C-5.7.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.7">
+          <p id="appendix-D-7.7.1">Tightened JWT header validation: an <code>alg</code> value of <code>none</code> and algorithm
+substitution are rejected.<a href="#appendix-D-7.7.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.8">
-          <p id="appendix-C-5.8.1">Corrected a missing comma in the KYA token example, and shortened the example
-token lifetimes, which had exceeded a year.<a href="#appendix-C-5.8.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.8">
+          <p id="appendix-D-7.8.1">Corrected a missing comma in the KYA token example, and shortened the example
+token lifetimes, which had exceeded a year.<a href="#appendix-D-7.8.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.9">
-          <p id="appendix-C-5.9.1">Added {:vspace} syntax to definition list entries.<a href="#appendix-C-5.9.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.9">
+          <p id="appendix-D-7.9.1">Added {:vspace} syntax to definition list entries.<a href="#appendix-D-7.9.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.10">
-          <p id="appendix-C-5.10.1">Required the <code>iss</code> claim to be an origin, with no path, query or fragment
+        <li class="normal" id="appendix-D-7.10">
+          <p id="appendix-D-7.10.1">Required the <code>iss</code> claim to be an origin, with no path, query or fragment
 component, and corrected the example <code>iss</code> values accordingly; one had lacked
-a scheme.<a href="#appendix-C-5.10.1" class="pilcrow">¶</a></p>
+a scheme.<a href="#appendix-D-7.10.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.11">
-          <p id="appendix-C-5.11.1">Added an Issuer Key Discovery section specifying that the issuer's JWK Set is
+        <li class="normal" id="appendix-D-7.11">
+          <p id="appendix-D-7.11.1">Added an Issuer Key Discovery section specifying that the issuer's JWK Set is
 located at the <code>jwks.json</code> well-known URI formed from <code>iss</code>, and registered
-that URI suffix with IANA.<a href="#appendix-C-5.11.1" class="pilcrow">¶</a></p>
+that URI suffix with IANA.<a href="#appendix-D-7.11.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.12">
-          <p id="appendix-C-5.12.1">Added a Clock Skew section bounding the tolerance applied to the "iat" and
-"exp" claims, and requiring senders to correct skew they can observe.<a href="#appendix-C-5.12.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.12">
+          <p id="appendix-D-7.12.1">Added a Clock Skew section bounding the tolerance applied to the "iat" and
+"exp" claims, and requiring senders to correct skew they can observe.<a href="#appendix-D-7.12.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.13">
-          <p id="appendix-C-5.13.1">Addressed review comments by Jean Diaconu.<a href="#appendix-C-5.13.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.13">
+          <p id="appendix-D-7.13.1">Addressed review comments by Jean Diaconu.<a href="#appendix-D-7.13.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-5.14">
-          <p id="appendix-C-5.14.1">Clarified the meaning of Verifier and differentiated from Recipient.<a href="#appendix-C-5.14.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<p id="appendix-C-6">-01<a href="#appendix-C-6" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-C-7.1">
-          <p id="appendix-C-7.1.1">Added appendix referencing related specifications.<a href="#appendix-C-7.1.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.14">
+          <p id="appendix-D-7.14.1">Clarified the meaning of Verifier and differentiated from Recipient.<a href="#appendix-D-7.14.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-C-8">-00<a href="#appendix-C-8" class="pilcrow">¶</a></p>
+<p id="appendix-D-8">-01<a href="#appendix-D-8" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-C-9.1">
-          <p id="appendix-C-9.1.1">Renamed draft-skyfire-kyapayprofile to draft-skyfire-oauth-kyapay-token.<a href="#appendix-C-9.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-D-9.1">
+          <p id="appendix-D-9.1.1">Added appendix referencing related specifications.<a href="#appendix-D-9.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-C-10">draft-skyfire-kyapayprofile-02<a href="#appendix-C-10" class="pilcrow">¶</a></p>
+<p id="appendix-D-10">-00<a href="#appendix-D-10" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-C-11.1">
-          <p id="appendix-C-11.1.1">Changed terms buyer and seller to initiator and target to generalize applicability.
+<li class="normal" id="appendix-D-11.1">
+          <p id="appendix-D-11.1.1">Renamed draft-skyfire-kyapayprofile to draft-skyfire-oauth-kyapay-token.<a href="#appendix-D-11.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-D-12">draft-skyfire-kyapayprofile-02<a href="#appendix-D-12" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D-13.1">
+          <p id="appendix-D-13.1.1">Changed terms buyer and seller to initiator and target to generalize applicability.
 These claim names were changed: "sdm" to "tdm", "ssi" to "tsi", "btg" to "itg",
-"spr" to "tpr", and "sps" to "tps".<a href="#appendix-C-11.1.1" class="pilcrow">¶</a></p>
+"spr" to "tpr", and "sps" to "tps".<a href="#appendix-D-13.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-11.2">
-          <p id="appendix-C-11.2.1">Updated Settlement Information sti Sub-Claims.<a href="#appendix-C-11.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-13.2">
+          <p id="appendix-D-13.2.1">Updated Settlement Information sti Sub-Claims.<a href="#appendix-D-13.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-11.3">
-          <p id="appendix-C-11.3.1">Changed specification type from Informative to Proposed Standard.<a href="#appendix-C-11.3.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<p id="appendix-C-12">draft-skyfire-kyapayprofile-01<a href="#appendix-C-12" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-C-13.1">
-          <p id="appendix-C-13.1.1">Removed "srl" (Seller Resource Locator) claim.<a href="#appendix-C-13.1.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-13.3">
+          <p id="appendix-D-13.3.1">Changed specification type from Informative to Proposed Standard.<a href="#appendix-D-13.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-C-14">draft-skyfire-kyapayprofile-00<a href="#appendix-C-14" class="pilcrow">¶</a></p>
+<p id="appendix-D-14">draft-skyfire-kyapayprofile-01<a href="#appendix-D-14" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-C-15.1">
-          <p id="appendix-C-15.1.1">Initial Internet Draft.<a href="#appendix-C-15.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-D-15.1">
+          <p id="appendix-D-15.1.1">Removed "srl" (Seller Resource Locator) claim.<a href="#appendix-D-15.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-D-16">draft-skyfire-kyapayprofile-00<a href="#appendix-D-16" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D-17.1">
+          <p id="appendix-D-17.1.1">Initial Internet Draft.<a href="#appendix-D-17.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="contributors">
-<section id="appendix-D">
+<section id="appendix-E">
       <h2 id="name-contributors">
 <a href="#name-contributors" class="section-name selfRef">Contributors</a>
       </h2>
@@ -3850,7 +4061,7 @@ These claim names were changed: "sdm" to "tdm", "ssi" to "tsi", "btg" to "itg",
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-E">
+<section id="appendix-F">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
