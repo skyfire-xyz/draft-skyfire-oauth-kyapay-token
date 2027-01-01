@@ -1653,6 +1653,7 @@ Early production deployments of KYAPay tokens are described at https://kyapay.or
 
 We would like to thank
 Bhasker Allam,
+Philippe Dellaert,
 Ludovic Dépinoy,
 Jean Diaconu,
 Carlos Martínez
@@ -1664,6 +1665,10 @@ for their contributions to the specification.
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-05
+
+* Replaced pitch language with engineering language.
 
 -04
 
