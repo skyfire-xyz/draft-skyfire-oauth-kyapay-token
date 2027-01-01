@@ -3779,6 +3779,7 @@ Early production deployments of KYAPay tokens are described at https://kyapay.or
       </h2>
 <p id="appendix-C-1">We would like to thank
 Bhasker Allam,
+Philippe Dellaert,
 Ludovic Dépinoy,
 Jean Diaconu,
 Carlos Martínez
@@ -3793,256 +3794,262 @@ for their contributions to the specification.<a href="#appendix-C-1" class="pilc
 <a href="#name-document-history" class="section-name selfRef">Document History</a>
       </h2>
 <p id="appendix-D-1">[[ to be removed by the RFC Editor before publication as an RFC ]]<a href="#appendix-D-1" class="pilcrow">¶</a></p>
-<p id="appendix-D-2">-04<a href="#appendix-D-2" class="pilcrow">¶</a></p>
+<p id="appendix-D-2">-05<a href="#appendix-D-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-3.1">
-          <p id="appendix-D-3.1.1">Added an Issuer Records section: the verification, authorization and issuance
-records an issuer keeps, how a token is resolved to them, and why retention
-periods and disclosure are left to applicable law.<a href="#appendix-D-3.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-3.2">
-          <p id="appendix-D-3.2.1">Required <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> to differ at each other Target rather
-than at each other Target service, leaving to the issuer whether the
-services of one Target share a value.<a href="#appendix-D-3.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-3.3">
-          <p id="appendix-D-3.3.1">Marked the <code>apd</code> claim <span class="bcp14">REQUIRED</span> in the KYA Token claim list and in the description of <code>sub</code>, matching the <code>apd</code> section.<a href="#appendix-D-3.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-3.4">
-          <p id="appendix-D-3.4.1">Allowed retaining tokens where needed for audit, dispute resolution, or legal retention obligations.<a href="#appendix-D-3.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-3.5">
-          <p id="appendix-D-3.5.1">Stated that the <code>aid</code> claim identifies the agent, not the human principal,
-and that claims about the human principal are carried in <code>hid</code>.<a href="#appendix-D-3.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-3.6">
-          <p id="appendix-D-3.6.1">Added the optional <code>auth_time</code> sub-claim to the <code>hid</code> claim: when the human
-principal authenticated, kept when a token is issued on the basis of an
-earlier authentication.<a href="#appendix-D-3.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-3.1.1">Replaced pitch language with engineering language.<a href="#appendix-D-3.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-D-4">-03<a href="#appendix-D-4" class="pilcrow">¶</a></p>
+<p id="appendix-D-4">-04<a href="#appendix-D-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-5.1">
-          <p id="appendix-D-5.1.1">Added the optional <code>ivm</code>, <code>amr</code>, and <code>aml</code> sub-claims to the <code>hid</code> claim, and the optional <code>ivm</code> and <code>aml</code> sub-claims to the <code>apd</code> claim.<a href="#appendix-D-5.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-5.1.1">Added an Issuer Records section: the verification, authorization and issuance
+records an issuer keeps, how a token is resolved to them, and why retention
+periods and disclosure are left to applicable law.<a href="#appendix-D-5.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-D-5.2">
-          <p id="appendix-D-5.2.1">Stated that the subject identifies the combination of identities the issuer
+          <p id="appendix-D-5.2.1">Required <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> to differ at each other Target rather
+than at each other Target service, leaving to the issuer whether the
+services of one Target share a value.<a href="#appendix-D-5.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-5.3">
+          <p id="appendix-D-5.3.1">Marked the <code>apd</code> claim <span class="bcp14">REQUIRED</span> in the KYA Token claim list and in the description of <code>sub</code>, matching the <code>apd</code> section.<a href="#appendix-D-5.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-5.4">
+          <p id="appendix-D-5.4.1">Allowed retaining tokens where needed for audit, dispute resolution, or legal retention obligations.<a href="#appendix-D-5.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-5.5">
+          <p id="appendix-D-5.5.1">Stated that the <code>aid</code> claim identifies the agent, not the human principal,
+and that claims about the human principal are carried in <code>hid</code>.<a href="#appendix-D-5.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-5.6">
+          <p id="appendix-D-5.6.1">Added the optional <code>auth_time</code> sub-claim to the <code>hid</code> claim: when the human
+principal authenticated, kept when a token is issued on the basis of an
+earlier authentication.<a href="#appendix-D-5.6.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-D-6">-03<a href="#appendix-D-6" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D-7.1">
+          <p id="appendix-D-7.1.1">Added the optional <code>ivm</code>, <code>amr</code>, and <code>aml</code> sub-claims to the <code>hid</code> claim, and the optional <code>ivm</code> and <code>aml</code> sub-claims to the <code>apd</code> claim.<a href="#appendix-D-7.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-7.2">
+          <p id="appendix-D-7.2.1">Stated that the subject identifies the combination of identities the issuer
 has verified for the initiator, that it is stable while those identities are
 unchanged, and that a change to any of them gives a new subject. The
 identities are carried as claims in KYA and KYA-PAY tokens and not in PAY
-tokens, but the subject identifies the same combination in all three.<a href="#appendix-D-5.2.1" class="pilcrow">¶</a></p>
+tokens, but the subject identifies the same combination in all three.<a href="#appendix-D-7.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.3">
-          <p id="appendix-D-5.3.1">Stated in the Privacy Considerations that <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> are
+        <li class="normal" id="appendix-D-7.3">
+          <p id="appendix-D-7.3.1">Stated in the Privacy Considerations that <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> are
 specific to one Target service, and that directly identifying sub-claims are
 disclosed only when a Target requires them and the principal has authorized
-it.<a href="#appendix-D-5.3.1" class="pilcrow">¶</a></p>
+it.<a href="#appendix-D-7.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.4">
-          <p id="appendix-D-5.4.1">Removed the qualifier on <code>hid</code>, which read as though the claim were required
-only for some use cases.<a href="#appendix-D-5.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.4">
+          <p id="appendix-D-7.4.1">Removed the qualifier on <code>hid</code>, which read as though the claim were required
+only for some use cases.<a href="#appendix-D-7.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.5">
-          <p id="appendix-D-5.5.1">Stated that a Payment Token Issuer verifies the Initiator, which the role
-definition had left to the KYA Token Issuer alone.<a href="#appendix-D-5.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.5">
+          <p id="appendix-D-7.5.1">Stated that a Payment Token Issuer verifies the Initiator, which the role
+definition had left to the KYA Token Issuer alone.<a href="#appendix-D-7.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.6">
-          <p id="appendix-D-5.6.1">Stated that a <code>verified</code> claim is only ever <code>true</code>, and corrected a KYA-PAY
+        <li class="normal" id="appendix-D-7.6">
+          <p id="appendix-D-7.6.1">Stated that a <code>verified</code> claim is only ever <code>true</code>, and corrected a KYA-PAY
 example that asserted <code>false</code>. This is a compatibility change: the previous
 definition admitted <code>false</code>, so a token carrying that value conformed to -02
 and does not conform here. Recipient behaviour on receiving <code>false</code> is
-specified alongside each claim.<a href="#appendix-D-5.6.1" class="pilcrow">¶</a></p>
+specified alongside each claim.<a href="#appendix-D-7.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.7">
-          <p id="appendix-D-5.7.1">Required a recipient correlating a PAY token with a KYA token to check that
-both carry the same <code>iss</code> and <code>sub</code>.<a href="#appendix-D-5.7.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.7">
+          <p id="appendix-D-7.7.1">Required a recipient correlating a PAY token with a KYA token to check that
+both carry the same <code>iss</code> and <code>sub</code>.<a href="#appendix-D-7.7.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.8">
-          <p id="appendix-D-5.8.1">Made <code>sub</code> pairwise: a different value at each Target service, stable at
-that service.<a href="#appendix-D-5.8.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.8">
+          <p id="appendix-D-7.8.1">Made <code>sub</code> pairwise: a different value at each Target service, stable at
+that service.<a href="#appendix-D-7.8.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.9">
-          <p id="appendix-D-5.9.1">Stated that an agent name is unique within an agent platform at a given
-issuer.<a href="#appendix-D-5.9.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.9">
+          <p id="appendix-D-7.9.1">Stated that an agent name is unique within an agent platform at a given
+issuer.<a href="#appendix-D-7.9.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.10">
-          <p id="appendix-D-5.10.1">Added Identity Binding to the Security Considerations.<a href="#appendix-D-5.10.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.10">
+          <p id="appendix-D-7.10.1">Added Identity Binding to the Security Considerations.<a href="#appendix-D-7.10.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.11">
-          <p id="appendix-D-5.11.1">Corrected the example comments on <code>sub</code>, which described the subject as an
-agent account identifier.<a href="#appendix-D-5.11.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.11">
+          <p id="appendix-D-7.11.1">Corrected the example comments on <code>sub</code>, which described the subject as an
+agent account identifier.<a href="#appendix-D-7.11.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.12">
-          <p id="appendix-D-5.12.1">Added "id" as a required sub-claim within "aid".<a href="#appendix-D-5.12.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.12">
+          <p id="appendix-D-7.12.1">Added "id" as a required sub-claim within "aid".<a href="#appendix-D-7.12.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.13">
-          <p id="appendix-D-5.13.1">Made the "apd" claim <span class="bcp14">REQUIRED</span> in KYA and KYAPay tokens.<a href="#appendix-D-5.13.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.13">
+          <p id="appendix-D-7.13.1">Made the "apd" claim <span class="bcp14">REQUIRED</span> in KYA and KYAPay tokens.<a href="#appendix-D-7.13.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.14">
-          <p id="appendix-D-5.14.1">Added a Token Size section: no maximum token size, aggregate size guidance for issuers that fits the minimum recipients are required to accept, and a preference for one KYA-PAY token over separate KYA and PAY tokens.<a href="#appendix-D-5.14.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.14">
+          <p id="appendix-D-7.14.1">Added a Token Size section: no maximum token size, aggregate size guidance for issuers that fits the minimum recipients are required to accept, and a preference for one KYA-PAY token over separate KYA and PAY tokens.<a href="#appendix-D-7.14.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.15">
-          <p id="appendix-D-5.15.1">Stated that <code>jti</code> identifies the token, not the request, so a repeated <code>jti</code>
-is not by itself evidence of replay.<a href="#appendix-D-5.15.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.15">
+          <p id="appendix-D-7.15.1">Stated that <code>jti</code> identifies the token, not the request, so a repeated <code>jti</code>
+is not by itself evidence of replay.<a href="#appendix-D-7.15.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.16">
-          <p id="appendix-D-5.16.1">Made <code>creation_ip</code> <span class="bcp14">OPTIONAL</span> and described its use.<a href="#appendix-D-5.16.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.16">
+          <p id="appendix-D-7.16.1">Made <code>creation_ip</code> <span class="bcp14">OPTIONAL</span> and described its use.<a href="#appendix-D-7.16.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.17">
-          <p id="appendix-D-5.17.1">Replaced the example IP addresses with documentation addresses.<a href="#appendix-D-5.17.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.17">
+          <p id="appendix-D-7.17.1">Replaced the example IP addresses with documentation addresses.<a href="#appendix-D-7.17.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.18">
-          <p id="appendix-D-5.18.1">Required a recipient to confirm that it trusts the issuer before retrieving
-key material, and moved the issuer check ahead of signature verification.<a href="#appendix-D-5.18.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.18">
+          <p id="appendix-D-7.18.1">Required a recipient to confirm that it trusts the issuer before retrieving
+key material, and moved the issuer check ahead of signature verification.<a href="#appendix-D-7.18.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.19">
-          <p id="appendix-D-5.19.1">Added traces to the logging prohibition, and pointed to the Using document for
-tokens that reach a language model's context.<a href="#appendix-D-5.19.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.19">
+          <p id="appendix-D-7.19.1">Added traces to the logging prohibition, and pointed to the Using document for
+tokens that reach a language model's context.<a href="#appendix-D-7.19.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.20">
-          <p id="appendix-D-5.20.1">Allowed further identifiers for the human principal in <code>hid</code>, only where the
-issuer has verified that the principal controls them.<a href="#appendix-D-5.20.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.20">
+          <p id="appendix-D-7.20.1">Allowed further identifiers for the human principal in <code>hid</code>, only where the
+issuer has verified that the principal controls them.<a href="#appendix-D-7.20.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.21">
-          <p id="appendix-D-5.21.1">Prohibited Account Data in tokens of every type, described card credentials as
-EMV Payment Tokens, and cited PCI SSC FAQ 1326 for their PCI DSS scope.<a href="#appendix-D-5.21.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.21">
+          <p id="appendix-D-7.21.1">Prohibited Account Data in tokens of every type, described card credentials as
+EMV Payment Tokens, and cited PCI SSC FAQ 1326 for their PCI DSS scope.<a href="#appendix-D-7.21.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.22">
-          <p id="appendix-D-5.22.1">Replaced the example payment credential values with values that cannot be
-mistaken for real ones.<a href="#appendix-D-5.22.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.22">
+          <p id="appendix-D-7.22.1">Replaced the example payment credential values with values that cannot be
+mistaken for real ones.<a href="#appendix-D-7.22.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.23">
-          <p id="appendix-D-5.23.1">Added an Identifying the Target section relating <code>aud</code>, <code>tsi</code> and <code>tdm</code>, made
+        <li class="normal" id="appendix-D-7.23">
+          <p id="appendix-D-7.23.1">Added an Identifying the Target section relating <code>aud</code>, <code>tsi</code> and <code>tdm</code>, made
 <code>tsi</code> <span class="bcp14">REQUIRED</span> and <code>tdm</code> <span class="bcp14">REQUIRED</span> where the Target is identified by a domain
 name, defined the form of <code>tdm</code>, and let a recipient that has not onboarded to
-the issuer validate the audience using <code>tdm</code>.<a href="#appendix-D-5.23.1" class="pilcrow">¶</a></p>
+the issuer validate the audience using <code>tdm</code>.<a href="#appendix-D-7.23.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.24">
-          <p id="appendix-D-5.24.1">Added <code>hid.id</code>, a pseudonymous identifier for the human principal, specific
+        <li class="normal" id="appendix-D-7.24">
+          <p id="appendix-D-7.24.1">Added <code>hid.id</code>, a pseudonymous identifier for the human principal, specific
 to one agent platform and one Target service, and made <code>aid.id</code> specific to
-one Target service.<a href="#appendix-D-5.24.1" class="pilcrow">¶</a></p>
+one Target service.<a href="#appendix-D-7.24.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.25">
-          <p id="appendix-D-5.25.1">Made <code>email</code> <span class="bcp14">OPTIONAL</span>, and included <code>email</code>, <code>phone_number</code>,
+        <li class="normal" id="appendix-D-7.25">
+          <p id="appendix-D-7.25.1">Made <code>email</code> <span class="bcp14">OPTIONAL</span>, and included <code>email</code>, <code>phone_number</code>,
 <code>organization_name</code>, <code>verification_id</code> and the name sub-claims only when a
 Target requires them for the action at hand and the principal has authorized
-their disclosure.<a href="#appendix-D-5.25.1" class="pilcrow">¶</a></p>
+their disclosure.<a href="#appendix-D-7.25.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.26">
-          <p id="appendix-D-5.26.1">Required recipients to support <code>ES256</code> and to accept it from trusted issuers
+        <li class="normal" id="appendix-D-7.26">
+          <p id="appendix-D-7.26.1">Required recipients to support <code>ES256</code> and to accept it from trusted issuers
 that publish an <code>ES256</code> key, and issuers to use it or an algorithm every
 recipient of the token accepts; limited the accepted algorithms to those the
 recipient's configuration allows and the issuer's JWK Set has keys for; and
-rejected <code>none</code> and symmetric algorithms.<a href="#appendix-D-5.26.1" class="pilcrow">¶</a></p>
+rejected <code>none</code> and symmetric algorithms.<a href="#appendix-D-7.26.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.27">
-          <p id="appendix-D-5.27.1">Required a recipient to determine the <code>typ</code> values it accepts before
+        <li class="normal" id="appendix-D-7.27">
+          <p id="appendix-D-7.27.1">Required a recipient to determine the <code>typ</code> values it accepts before
 validating a token, set aside a token of a defined type it does not accept,
-and reject a token whose <code>typ</code> is missing or not a defined type.<a href="#appendix-D-5.27.1" class="pilcrow">¶</a></p>
+and reject a token whose <code>typ</code> is missing or not a defined type.<a href="#appendix-D-7.27.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-D-5.28">
-          <p id="appendix-D-5.28.1">Changed "<span class="bcp14">SHOULD</span> follow" BCP 225 to "<span class="bcp14">MUST</span> follow".<a href="#appendix-D-5.28.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<p id="appendix-D-6">-02<a href="#appendix-D-6" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-D-7.1">
-          <p id="appendix-D-7.1.1">Corrected the <code>sti</code> sub-claim names in the PAY and KYA-PAY examples to match
-the normative names in the Settlement Information section (<code>payment_token</code>,
-<code>token_expiration_month</code>, <code>token_expiration_year</code>, <code>token_security_code</code>).
-The examples had retained the pre-rename camelCase forms.<a href="#appendix-D-7.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.2">
-          <p id="appendix-D-7.2.1">Clarified that the card settlement instrument is a network-issued agentic
-payment credential and that <code>token_security_code</code> carries a single-use token
-cryptogram, not a static CVV.<a href="#appendix-D-7.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.3">
-          <p id="appendix-D-7.3.1">Made the <code>aid</code> and <code>sti</code> claims <span class="bcp14">REQUIRED</span>, and marked the <code>sti</code> sub-claim
-requirement levels individually.<a href="#appendix-D-7.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.4">
-          <p id="appendix-D-7.4.1">Added the <code>cnf</code> (confirmation) claim, binding a token to a key held by the
-agent, and described the resulting sender-constrained semantics.<a href="#appendix-D-7.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.5">
-          <p id="appendix-D-7.5.1">Added a Scope of Card Settlement section prohibiting Primary Account Numbers
-and static card verification values.<a href="#appendix-D-7.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.6">
-          <p id="appendix-D-7.6.1">Expanded Security Considerations to cover confidentiality of token contents,
-settlement credential handling, token lifetime, and bearer versus
-sender-constrained semantics.<a href="#appendix-D-7.6.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.7">
-          <p id="appendix-D-7.7.1">Tightened JWT header validation: an <code>alg</code> value of <code>none</code> and algorithm
-substitution are rejected.<a href="#appendix-D-7.7.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.8">
-          <p id="appendix-D-7.8.1">Corrected a missing comma in the KYA token example, and shortened the example
-token lifetimes, which had exceeded a year.<a href="#appendix-D-7.8.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.9">
-          <p id="appendix-D-7.9.1">Added {:vspace} syntax to definition list entries.<a href="#appendix-D-7.9.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.10">
-          <p id="appendix-D-7.10.1">Required the <code>iss</code> claim to be an origin, with no path, query or fragment
-component, and corrected the example <code>iss</code> values accordingly; one had lacked
-a scheme.<a href="#appendix-D-7.10.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.11">
-          <p id="appendix-D-7.11.1">Added an Issuer Key Discovery section specifying that the issuer's JWK Set is
-located at the <code>jwks.json</code> well-known URI formed from <code>iss</code>, and registered
-that URI suffix with IANA.<a href="#appendix-D-7.11.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.12">
-          <p id="appendix-D-7.12.1">Added a Clock Skew section bounding the tolerance applied to the "iat" and
-"exp" claims, and requiring senders to correct skew they can observe.<a href="#appendix-D-7.12.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.13">
-          <p id="appendix-D-7.13.1">Addressed review comments by Jean Diaconu.<a href="#appendix-D-7.13.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-7.14">
-          <p id="appendix-D-7.14.1">Clarified the meaning of Verifier and differentiated from Recipient.<a href="#appendix-D-7.14.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-D-7.28">
+          <p id="appendix-D-7.28.1">Changed "<span class="bcp14">SHOULD</span> follow" BCP 225 to "<span class="bcp14">MUST</span> follow".<a href="#appendix-D-7.28.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-D-8">-01<a href="#appendix-D-8" class="pilcrow">¶</a></p>
+<p id="appendix-D-8">-02<a href="#appendix-D-8" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-9.1">
-          <p id="appendix-D-9.1.1">Added appendix referencing related specifications.<a href="#appendix-D-9.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-9.1.1">Corrected the <code>sti</code> sub-claim names in the PAY and KYA-PAY examples to match
+the normative names in the Settlement Information section (<code>payment_token</code>,
+<code>token_expiration_month</code>, <code>token_expiration_year</code>, <code>token_security_code</code>).
+The examples had retained the pre-rename camelCase forms.<a href="#appendix-D-9.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.2">
+          <p id="appendix-D-9.2.1">Clarified that the card settlement instrument is a network-issued agentic
+payment credential and that <code>token_security_code</code> carries a single-use token
+cryptogram, not a static CVV.<a href="#appendix-D-9.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.3">
+          <p id="appendix-D-9.3.1">Made the <code>aid</code> and <code>sti</code> claims <span class="bcp14">REQUIRED</span>, and marked the <code>sti</code> sub-claim
+requirement levels individually.<a href="#appendix-D-9.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.4">
+          <p id="appendix-D-9.4.1">Added the <code>cnf</code> (confirmation) claim, binding a token to a key held by the
+agent, and described the resulting sender-constrained semantics.<a href="#appendix-D-9.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.5">
+          <p id="appendix-D-9.5.1">Added a Scope of Card Settlement section prohibiting Primary Account Numbers
+and static card verification values.<a href="#appendix-D-9.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.6">
+          <p id="appendix-D-9.6.1">Expanded Security Considerations to cover confidentiality of token contents,
+settlement credential handling, token lifetime, and bearer versus
+sender-constrained semantics.<a href="#appendix-D-9.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.7">
+          <p id="appendix-D-9.7.1">Tightened JWT header validation: an <code>alg</code> value of <code>none</code> and algorithm
+substitution are rejected.<a href="#appendix-D-9.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.8">
+          <p id="appendix-D-9.8.1">Corrected a missing comma in the KYA token example, and shortened the example
+token lifetimes, which had exceeded a year.<a href="#appendix-D-9.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.9">
+          <p id="appendix-D-9.9.1">Added {:vspace} syntax to definition list entries.<a href="#appendix-D-9.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.10">
+          <p id="appendix-D-9.10.1">Required the <code>iss</code> claim to be an origin, with no path, query or fragment
+component, and corrected the example <code>iss</code> values accordingly; one had lacked
+a scheme.<a href="#appendix-D-9.10.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.11">
+          <p id="appendix-D-9.11.1">Added an Issuer Key Discovery section specifying that the issuer's JWK Set is
+located at the <code>jwks.json</code> well-known URI formed from <code>iss</code>, and registered
+that URI suffix with IANA.<a href="#appendix-D-9.11.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.12">
+          <p id="appendix-D-9.12.1">Added a Clock Skew section bounding the tolerance applied to the "iat" and
+"exp" claims, and requiring senders to correct skew they can observe.<a href="#appendix-D-9.12.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.13">
+          <p id="appendix-D-9.13.1">Addressed review comments by Jean Diaconu.<a href="#appendix-D-9.13.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-9.14">
+          <p id="appendix-D-9.14.1">Clarified the meaning of Verifier and differentiated from Recipient.<a href="#appendix-D-9.14.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-D-10">-00<a href="#appendix-D-10" class="pilcrow">¶</a></p>
+<p id="appendix-D-10">-01<a href="#appendix-D-10" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-11.1">
-          <p id="appendix-D-11.1.1">Renamed draft-skyfire-kyapayprofile to draft-skyfire-oauth-kyapay-token.<a href="#appendix-D-11.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-11.1.1">Added appendix referencing related specifications.<a href="#appendix-D-11.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-D-12">draft-skyfire-kyapayprofile-02<a href="#appendix-D-12" class="pilcrow">¶</a></p>
+<p id="appendix-D-12">-00<a href="#appendix-D-12" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-13.1">
-          <p id="appendix-D-13.1.1">Changed terms buyer and seller to initiator and target to generalize applicability.
-These claim names were changed: "sdm" to "tdm", "ssi" to "tsi", "btg" to "itg",
-"spr" to "tpr", and "sps" to "tps".<a href="#appendix-D-13.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-13.2">
-          <p id="appendix-D-13.2.1">Updated Settlement Information sti Sub-Claims.<a href="#appendix-D-13.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-13.3">
-          <p id="appendix-D-13.3.1">Changed specification type from Informative to Proposed Standard.<a href="#appendix-D-13.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-13.1.1">Renamed draft-skyfire-kyapayprofile to draft-skyfire-oauth-kyapay-token.<a href="#appendix-D-13.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-D-14">draft-skyfire-kyapayprofile-01<a href="#appendix-D-14" class="pilcrow">¶</a></p>
+<p id="appendix-D-14">draft-skyfire-kyapayprofile-02<a href="#appendix-D-14" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-15.1">
-          <p id="appendix-D-15.1.1">Removed "srl" (Seller Resource Locator) claim.<a href="#appendix-D-15.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-15.1.1">Changed terms buyer and seller to initiator and target to generalize applicability.
+These claim names were changed: "sdm" to "tdm", "ssi" to "tsi", "btg" to "itg",
+"spr" to "tpr", and "sps" to "tps".<a href="#appendix-D-15.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-15.2">
+          <p id="appendix-D-15.2.1">Updated Settlement Information sti Sub-Claims.<a href="#appendix-D-15.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-D-15.3">
+          <p id="appendix-D-15.3.1">Changed specification type from Informative to Proposed Standard.<a href="#appendix-D-15.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-D-16">draft-skyfire-kyapayprofile-00<a href="#appendix-D-16" class="pilcrow">¶</a></p>
+<p id="appendix-D-16">draft-skyfire-kyapayprofile-01<a href="#appendix-D-16" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-17.1">
-          <p id="appendix-D-17.1.1">Initial Internet Draft.<a href="#appendix-D-17.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-17.1.1">Removed "srl" (Seller Resource Locator) claim.<a href="#appendix-D-17.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-D-18">draft-skyfire-kyapayprofile-00<a href="#appendix-D-18" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D-19.1">
+          <p id="appendix-D-19.1.1">Initial Internet Draft.<a href="#appendix-D-19.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

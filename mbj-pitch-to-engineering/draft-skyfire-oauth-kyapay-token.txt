@@ -1987,13 +1987,17 @@ Implementation Status
 
 Acknowledgments
 
-   We would like to thank Bhasker Allam, Ludovic Dépinoy, Jean Diaconu,
-   Carlos Martínez and Rob Zagarella for their contributions to the
-   specification.
+   We would like to thank Bhasker Allam, Philippe Dellaert, Ludovic
+   Dépinoy, Jean Diaconu, Carlos Martínez and Rob Zagarella for their
+   contributions to the specification.
 
 Document History
 
    [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+   -05
+
+   *  Replaced pitch language with engineering language.
 
    -04
 
